@@ -44,13 +44,11 @@ class _OtpScreenState extends State<OtpScreen> with OrientationAware {
                   LocaleKeys.otp_descriptionOtp.tr(),
                   style: Theme.of(context).textTheme.labelMedium,
                 ),
-
                 const HeightSpacing(height: 40),
 
                 const CodeOtp(),
 
                 const HeightSpacing(height: 20),
-
                 PrimaryButton(
                   onPress: () {
                     // Verify OTP
@@ -60,7 +58,6 @@ class _OtpScreenState extends State<OtpScreen> with OrientationAware {
                 ),
 
                 Spacer(),
-
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [

@@ -1,13 +1,13 @@
 import 'package:flutter/foundation.dart';
 import 'package:mobile_app/models/command.dart';
 import 'package:mobile_app/models/command_request.dart';
+import 'package:mobile_app/data/app_settings.dart';
 import 'package:mobile_app/models/patient_settings.dart';
 
 class CommandsStore extends ChangeNotifier {
   CommandsStore._(); // constructor خاص: محدش يعمل نسخة تانية
   static final CommandsStore instance = CommandsStore._(); // النسخة الوحيدة
-
-  /// إعدادات المريض (مدة التثبيت...). المرافق هو اللي هيعدلها لاحقاً (C1)
+  /// إعدادات المريض
   PatientSettings _settings = const PatientSettings();
   PatientSettings get settings => _settings;
 
@@ -15,6 +15,26 @@ class CommandsStore extends ChangeNotifier {
     _settings = newSettings;
     notifyListeners();
   }
+
+  Future<void> setDwellSeconds(int seconds) async {
+    updateSettings(
+      PatientSettings(
+        dwellSeconds: seconds,
+        emergencyDwellSeconds: _settings.emergencyDwellSeconds,
+        emergencyCancelSeconds: _settings.emergencyCancelSeconds,
+      ),
+    );
+    await AppSettings.setDwellSeconds(seconds);
+  }
+  void loadSettingsFromAppSettings() {
+  _settings = PatientSettings(
+    dwellSeconds: AppSettings.dwellSeconds.value,
+    emergencyDwellSeconds: _settings.emergencyDwellSeconds,
+    emergencyCancelSeconds: _settings.emergencyCancelSeconds,
+  );
+
+  notifyListeners();
+}
 
   final List<Command> _commands = [
     // NEEDS
@@ -39,7 +59,13 @@ class CommandsStore extends ChangeNotifier {
       titleKey: 'commands.toilet',
       order: 3,
     ),
-
+    const Command(
+      id: 'shawer',
+      category: CommandType.needs,
+      iconKey: 'shawer',
+      titleKey: 'commands.shawer',
+      order: 4,
+    ),
     // CARE
     const Command(
       id: 'medicine',
@@ -56,10 +82,10 @@ class CommandsStore extends ChangeNotifier {
       order: 2,
     ),
     const Command(
-      id: 'nurse',
+      id: 'doctor',
       category: CommandType.care,
-      iconKey: 'nurse',
-      titleKey: 'commands.nurse',
+      iconKey: 'doctor',
+      titleKey: 'commands.doctor',
       order: 3,
     ),
 

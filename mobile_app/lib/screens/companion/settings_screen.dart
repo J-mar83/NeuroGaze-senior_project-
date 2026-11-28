@@ -82,8 +82,9 @@ class SettingsScreen extends StatelessWidget {
                   title: Text(LocaleKeys.companion_darkMode.tr()),
                   value: mode == ThemeMode.dark,
                   onChanged: (isDark) {
-                    AppSettings.themeMode.value =
-                    isDark ? ThemeMode.dark : ThemeMode.light;
+                    AppSettings.setThemeMode(
+                      isDark ? ThemeMode.dark : ThemeMode.light,
+                    );
                   },
                 ),
               ),

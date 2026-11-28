@@ -12,6 +12,7 @@ import 'package:mobile_app/models/command.dart';
 import 'package:mobile_app/models/command_icons.dart';
 import 'package:mobile_app/models/command_request.dart';
 import 'package:mobile_app/models/command_type_ext.dart';
+import 'package:mobile_app/models/patient.dart';
 import 'package:mobile_app/routers/app_routes.dart';
 import 'package:mobile_app/themes/assets_app.dart';
 import 'package:mobile_app/themes/style_app.dart';
@@ -69,7 +70,7 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
       patientId: DeviceSession.patientId,
       type: command.category,
       title: command.title,
-      iconKey:command.iconKey,
+      iconKey: command.iconKey,
     );
     _showSent(command.title);
   }
@@ -116,7 +117,7 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
       patientId: DeviceSession.patientId,
       type: CommandType.emergency,
       title: title,
-       iconKey: iconkey,
+      iconKey: iconkey,
     );
     setState(() => _emergencyCountdown = null);
     _showSent(title);
@@ -171,11 +172,11 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
   }
 
   Widget _buildSlot(
-      int index,
-      List<Command> commands,
-      double iconSize,
-      Duration dwell,
-      ) {
+    int index,
+    List<Command> commands,
+    double iconSize,
+    Duration dwell,
+  ) {
     if (_category == null) {
       final category = CommandsStore.categories[index];
       return _card(
@@ -195,10 +196,11 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
 
     final command = commands[index];
     return _card(
-      visual: Icon(
-        commandIcon(command.iconKey),
-        size: iconSize,
-        color: Theme.of(context).colorScheme.primary,
+      visual: Image.asset(
+        commandIcon(command.iconKey)!,
+        height: iconSize,
+        width: iconSize,
+        fit: BoxFit.contain,
       ),
       title: command.title,
       dwell: dwell,
@@ -215,7 +217,6 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         GestureDetector(
-          // مؤقت: ضغطة مطوّلة على اللوجو = خروج (المرافق هو اللي بيعملها)
           onLongPress: () async {
             await DeviceSession.clear();
             if (!mounted) return;
@@ -223,9 +224,59 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
           },
           child: Image.asset(AssetsApp.logo, width: 50, height: 50),
         ),
-        Text(
-          '$title  ${page + 1}/$pageCount',
-          style: theme.textTheme.labelMedium,
+
+        Row(
+          children: [
+            Text(
+              '$title  ${page + 1}/$pageCount',
+              style: theme.textTheme.labelMedium,
+            ),
+
+            const SizedBox(width: 12),
+
+            PopupMenuButton<String>(
+              icon: const Icon(Icons.menu, size: 30),
+              tooltip: LocaleKeys.basicCommandsScreen_menu.tr(),
+              onSelected: (value) {
+                if (value == LocaleKeys.basicCommandsScreen_profile.tr()) {
+                  context.pushNamed(
+                    AppRoutes.profilePatient,
+                    extra: Patient(
+                      id: DeviceSession.patientId,
+                      name: '',
+                      age: 0,
+                      notes: '',
+                      linkCode: '',
+                    ),
+                  );
+                } else if (value == LocaleKeys.basicCommandsScreen_setting.tr()) {
+                  context.pushNamed(AppRoutes.settingsPatient);
+                }
+              },
+              itemBuilder: (context) => [
+                PopupMenuItem(
+                  value:LocaleKeys.basicCommandsScreen_profile.tr(),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.person_outline),
+                      const SizedBox(width: 10),
+                      const Text('Profile'),
+                    ],
+                  ),
+                ),
+                PopupMenuItem(
+                  value: LocaleKeys.basicCommandsScreen_setting.tr(),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.settings_outlined),
+                      const SizedBox(width: 10),
+                      const Text('Settings'),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ],
         ),
       ],
     );
@@ -270,13 +321,13 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
   }
 
   Widget _buildBottomRow(
-      ThemeData theme,
-      double height,
-      Duration dwell,
-      Duration emergencyDwell,
-      int page,
-      int pageCount,
-      ) {
+    ThemeData theme,
+    double height,
+    Duration dwell,
+    Duration emergencyDwell,
+    int page,
+    int pageCount,
+  ) {
     final showPrevious = _category != null || pageCount > 1;
     final showNext = pageCount > 1;
     final previousLabel = (_category != null && page == 0)
@@ -295,11 +346,11 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
               flex: 3,
               child: showPrevious
                   ? _navButton(
-                icon: Icons.arrow_back_ios_new,
-                label: previousLabel,
-                dwell: dwell,
-                onActivated: () => _previous(page, pageCount),
-              )
+                      icon: Icons.arrow_back_ios_new,
+                      label: previousLabel,
+                      dwell: dwell,
+                      onActivated: () => _previous(page, pageCount),
+                    )
                   : const SizedBox(),
             ),
             const SizedBox(width: 12),
@@ -334,11 +385,11 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
               flex: 3,
               child: showNext
                   ? _navButton(
-                icon: Icons.arrow_forward_ios,
-                label: LocaleKeys.patientScreen_next.tr(),
-                dwell: dwell,
-                onActivated: () => _next(page, pageCount),
-              )
+                      icon: Icons.arrow_forward_ios,
+                      label: LocaleKeys.patientScreen_next.tr(),
+                      dwell: dwell,
+                      onActivated: () => _next(page, pageCount),
+                    )
                   : const SizedBox(),
             ),
           ],
@@ -352,11 +403,7 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(
-            Icons.warning_rounded,
-            color: Color(0xFFB75151),
-            size: 56,
-          ),
+          const Icon(Icons.warning_rounded, color: Color(0xFFB75151), size: 56),
           const SizedBox(height: 8),
           Text(
             LocaleKeys.patientScreen_emergencyCountdown.tr(),
@@ -444,11 +491,11 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
                     Expanded(
                       child: start + 1 < itemCount
                           ? _buildSlot(
-                        start + 1,
-                        commands,
-                        iconSize,
-                        settings.dwell,
-                      )
+                              start + 1,
+                              commands,
+                              iconSize,
+                              settings.dwell,
+                            )
                           : const SizedBox(),
                     ),
                   ],

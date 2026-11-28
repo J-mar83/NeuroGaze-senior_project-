@@ -8,18 +8,22 @@ import 'package:mobile_app/data/app_settings.dart';
 import 'package:mobile_app/data/device_session.dart';
 import 'package:mobile_app/models/user_role.dart';
 import 'package:mobile_app/utils/orientation_aware.dart';
+import 'package:mobile_app/data/commands_store.dart';
 
 // Landscape بس لو الجهاز ده جهاز المريض. غير كده Portrait.
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  await EasyLocalization.ensureInitialized();
   await DeviceSession.load();
+  await AppSettings.load();
+  CommandsStore.instance.loadSettingsFromAppSettings();
   await setAppOrientation(
     DeviceSession.role == UserRole.patient
         ? ScreenOrientation.landscape
         : ScreenOrientation.portrait,
   );
-  await EasyLocalization.ensureInitialized();
+
   runApp(
     EasyLocalization(
       supportedLocales: const [Locale('en'), Locale('ar')],

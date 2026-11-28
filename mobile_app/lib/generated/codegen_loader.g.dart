@@ -66,7 +66,10 @@ class CodegenLoader extends AssetLoader{
     "careCommand": "الرعاية",
     "comfortCommand": "الراحة",
     "talkCommand": "التحدث",
-    "emergencyCommand": "الطوارئ"
+    "emergencyCommand": "الطوارئ",
+    "menu": "مينيو",
+    "profile": "الملف الشخصي",
+    "setting": "الاعدادات"
   },
   "companion": {
     "navPatients": "المرضى",
@@ -114,7 +117,6 @@ class CodegenLoader extends AssetLoader{
     "air": "هواء نقي",
     "medicine": "الدواء",
     "pain": "أشعر بألم",
-    "nurse": "استدعاء الممرضة",
     "doctor": "استدعاء الطبيب",
     "pillow": "تعديل الوسادة",
     "blanket": "بطانية",
@@ -123,7 +125,8 @@ class CodegenLoader extends AssetLoader{
     "yes": "نعم",
     "no": "لا",
     "thanks": "شكراً",
-    "family": "اتصل بعائلتي"
+    "family": "اتصل بعائلتي",
+    "shawer": "استحمام"
   },
   "patientScreen": {
     "previous": "السابق",
@@ -160,6 +163,44 @@ class CodegenLoader extends AssetLoader{
     "labelComfirm": "تأكيد كلمة المرور",
     "buttonNew": "إعادة تعيين كلمة المرور",
     "notMatch": "كلمتا المرور غير متطابقتين!"
+  },
+  "SettingsPatient": {
+    "title": "إعدادات المريض",
+    "descripte": "هل أنت متأكد أنك تريد تسجيل الخروج؟",
+    "cancel": "إلغاء",
+    "logoutButton": "تسجيل الخروج",
+    "type": "مريض",
+    "Eye": "إعدادات تتبع حركة العين",
+    "titleEye": "مدة التحديد العادية",
+    "descriptionDwell": "المدة التي يجب أن تنظر خلالها إلى البطاقة حتى يتم تحديدها.",
+    "titleEmergency": "مدة تفعيل الطوارئ",
+    "descripteEmergency": "مدة نظر أطول لتفعيل حالة الطوارئ.",
+    "titleEmergencyCancel": "مدة إلغاء الطوارئ",
+    "descripteEmergencyCancel": "الوقت المتاح لإلغاء طلب الطوارئ.",
+    "dark": "الوضع الداكن",
+    "language": "اللغة",
+    "arabic": "عربي",
+    "english": "إنجليزي"
+  },
+  "ProfilePatient": {
+    "title": "الملف الشخصي للمريض",
+    "edit": "تعديل الملف الشخصي للمريض",
+    "fullName": "الاسم بالكامل",
+    "validateName": "من فضلك أدخل اسم المريض",
+    "age": "العمر",
+    "years": "سنة",
+    "validateAge": "من فضلك أدخل عمرًا صحيحًا",
+    "notes": "ملاحظات",
+    "validatenotes": "لا توجد ملاحظات متاحة",
+    "cancel": "إلغاء",
+    "saveChange": "حفظ التغييرات",
+    "updateProfile": "تم تحديث الملف الشخصي بنجاح",
+    "changePhoto": "تغيير الصورة",
+    "labeledit": "تعديل الملف الشخصي",
+    "patient": "المريض",
+    "linkCode": "رمز ربط مقدم الرعاية",
+    "copyCode": "نسخ الرمز",
+    "copiedCode": "تم نسخ الرمز"
   }
 };
 static const Map<String,dynamic> _en = {
@@ -214,7 +255,10 @@ static const Map<String,dynamic> _en = {
     "careCommand": "Care",
     "comfortCommand": "Comfort",
     "talkCommand": "Talk",
-    "emergencyCommand": "Emergency"
+    "emergencyCommand": "Emergency",
+    "menu": "menu",
+    "profile": "Profile",
+    "setting": "Settings"
   },
   "companion": {
     "navPatients": "Patients",
@@ -262,7 +306,6 @@ static const Map<String,dynamic> _en = {
     "air": "Fresh air",
     "medicine": "Medicine",
     "pain": "I'm in pain",
-    "nurse": "Call the nurse",
     "doctor": "Call the doctor",
     "pillow": "Adjust pillow",
     "blanket": "Blanket",
@@ -271,7 +314,8 @@ static const Map<String,dynamic> _en = {
     "yes": "Yes",
     "no": "No",
     "thanks": "Thank you",
-    "family": "Call my family"
+    "family": "Call my family",
+    "shawer": "Shawer"
   },
   "patientScreen": {
     "previous": "Previous",
@@ -308,6 +352,44 @@ static const Map<String,dynamic> _en = {
     "labelComfirm": "Confirm Password",
     "buttonNew": "Reset Password",
     "notMatch": "This password not match!!! "
+  },
+  "SettingsPatient": {
+    "title": "Patient Settings",
+    "descripte": "Are you sure you want to logout?",
+    "cancel": "Cancel",
+    "logoutButton": "Log out",
+    "type": "Patient",
+    "Eye": "Eye Tracking Settings",
+    "titleEye": "Normal Dwell Time",
+    "descriptionDwell": "How long you need to look at a card to select it.",
+    "titleEmergency": "Emergency Dwell Time",
+    "descripteEmergency": "Longer looking time to activate emergency.",
+    "titleEmergencyCancel": "Emergency Cancel Time",
+    "descripteEmergencyCancel": "Time allowed to cancel an emergency request.",
+    "dark": "Dark Mode",
+    "language": "Language",
+    "arabic": "AR",
+    "english": "EN"
+  },
+  "ProfilePatient": {
+    "title": "Patient Profile",
+    "edit": "Edit Patient Profile",
+    "fullName": "Full Name",
+    "validateName": "Please enter patient name",
+    "age": "Age",
+    "years": "Years",
+    "validateAge": "Please enter a valid age",
+    "notes": "Notes",
+    "validatenotes": "No notes available",
+    "cancel": "Cancel",
+    "saveChange": "Save Changes",
+    "updateProfile": "Profile updated successfully",
+    "changePhoto": "Change photo",
+    "labeledit": "Edit Profile",
+    "patient": "Patient",
+    "linkCode": "Caregiver Link Code",
+    "copyCode": "Copy code",
+    "copiedCode": "Code copied"
   }
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"ar": _ar, "en": _en};

@@ -49,7 +49,6 @@ class _ForgetPassState extends State<ForgetPass> with OrientationAware {
                           style: Theme.of(context).textTheme.titleLarge,
                         ),
                         const HeightSpacing(height: 10),
-
                         Text(
                           LocaleKeys.forgetPass_descriptionForget.tr(),
                           style: Theme.of(context).textTheme.labelMedium,

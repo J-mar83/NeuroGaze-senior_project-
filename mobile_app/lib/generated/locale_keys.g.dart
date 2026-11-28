@@ -50,6 +50,9 @@ abstract class  LocaleKeys {
   static const basicCommandsScreen_comfortCommand = 'basicCommandsScreen.comfortCommand';
   static const basicCommandsScreen_talkCommand = 'basicCommandsScreen.talkCommand';
   static const basicCommandsScreen_emergencyCommand = 'basicCommandsScreen.emergencyCommand';
+  static const basicCommandsScreen_menu = 'basicCommandsScreen.menu';
+  static const basicCommandsScreen_profile = 'basicCommandsScreen.profile';
+  static const basicCommandsScreen_setting = 'basicCommandsScreen.setting';
   static const basicCommandsScreen = 'basicCommandsScreen';
   static const companion_navPatients = 'companion.navPatients';
   static const companion_navActivity = 'companion.navActivity';
@@ -95,7 +98,6 @@ abstract class  LocaleKeys {
   static const commands_air = 'commands.air';
   static const commands_medicine = 'commands.medicine';
   static const commands_pain = 'commands.pain';
-  static const commands_nurse = 'commands.nurse';
   static const commands_doctor = 'commands.doctor';
   static const commands_pillow = 'commands.pillow';
   static const commands_blanket = 'commands.blanket';
@@ -105,6 +107,7 @@ abstract class  LocaleKeys {
   static const commands_no = 'commands.no';
   static const commands_thanks = 'commands.thanks';
   static const commands_family = 'commands.family';
+  static const commands_shawer = 'commands.shawer';
   static const commands = 'commands';
   static const patientScreen_previous = 'patientScreen.previous';
   static const patientScreen_next = 'patientScreen.next';
@@ -137,5 +140,41 @@ abstract class  LocaleKeys {
   static const NewPass_buttonNew = 'NewPass.buttonNew';
   static const NewPass_notMatch = 'NewPass.notMatch';
   static const NewPass = 'NewPass';
+  static const SettingsPatient_title = 'SettingsPatient.title';
+  static const SettingsPatient_descripte = 'SettingsPatient.descripte';
+  static const SettingsPatient_cancel = 'SettingsPatient.cancel';
+  static const SettingsPatient_logoutButton = 'SettingsPatient.logoutButton';
+  static const SettingsPatient_type = 'SettingsPatient.type';
+  static const SettingsPatient_Eye = 'SettingsPatient.Eye';
+  static const SettingsPatient_titleEye = 'SettingsPatient.titleEye';
+  static const SettingsPatient_descriptionDwell = 'SettingsPatient.descriptionDwell';
+  static const SettingsPatient_titleEmergency = 'SettingsPatient.titleEmergency';
+  static const SettingsPatient_descripteEmergency = 'SettingsPatient.descripteEmergency';
+  static const SettingsPatient_titleEmergencyCancel = 'SettingsPatient.titleEmergencyCancel';
+  static const SettingsPatient_descripteEmergencyCancel = 'SettingsPatient.descripteEmergencyCancel';
+  static const SettingsPatient_dark = 'SettingsPatient.dark';
+  static const SettingsPatient_language = 'SettingsPatient.language';
+  static const SettingsPatient_arabic = 'SettingsPatient.arabic';
+  static const SettingsPatient_english = 'SettingsPatient.english';
+  static const SettingsPatient = 'SettingsPatient';
+  static const ProfilePatient_title = 'ProfilePatient.title';
+  static const ProfilePatient_edit = 'ProfilePatient.edit';
+  static const ProfilePatient_fullName = 'ProfilePatient.fullName';
+  static const ProfilePatient_validateName = 'ProfilePatient.validateName';
+  static const ProfilePatient_age = 'ProfilePatient.age';
+  static const ProfilePatient_years = 'ProfilePatient.years';
+  static const ProfilePatient_validateAge = 'ProfilePatient.validateAge';
+  static const ProfilePatient_notes = 'ProfilePatient.notes';
+  static const ProfilePatient_validatenotes = 'ProfilePatient.validatenotes';
+  static const ProfilePatient_cancel = 'ProfilePatient.cancel';
+  static const ProfilePatient_saveChange = 'ProfilePatient.saveChange';
+  static const ProfilePatient_updateProfile = 'ProfilePatient.updateProfile';
+  static const ProfilePatient_changePhoto = 'ProfilePatient.changePhoto';
+  static const ProfilePatient_labeledit = 'ProfilePatient.labeledit';
+  static const ProfilePatient_patient = 'ProfilePatient.patient';
+  static const ProfilePatient_linkCode = 'ProfilePatient.linkCode';
+  static const ProfilePatient_copyCode = 'ProfilePatient.copyCode';
+  static const ProfilePatient_copiedCode = 'ProfilePatient.copiedCode';
+  static const ProfilePatient = 'ProfilePatient';
 
 }

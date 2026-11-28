@@ -11,7 +11,8 @@ class LightThemes {
       outline: AppColors.bordercontainercolorLight,
       seedColor: AppColors.primaryColor,
       brightness: Brightness.light,
-    ),
+    ).copyWith(surface: AppColors.containercolorLight),
+
     useMaterial3: true,
     scaffoldBackgroundColor: AppColors.backgroundcolorLight,
     fontFamily: FontsApp.mainFontFrame,
@@ -78,14 +79,14 @@ class LightThemes {
     ),
 
     extensions: [
-  OtpTheme(
-    fillColor: AppColors.containercolorLight,
-    borderColor: AppColors.bordercontainercolorLight,
-    selectedColor: AppColors.primaryColor,
-    textColor: AppColors.textcolorLight,
-    errorColor: AppColors.emergency,
-  ),
-],
+      OtpTheme(
+        fillColor: AppColors.containercolorLight,
+        borderColor: AppColors.bordercontainercolorLight,
+        selectedColor: AppColors.primaryColor,
+        textColor: AppColors.textcolorLight,
+        errorColor: AppColors.emergency,
+      ),
+    ],
   );
 }
 
@@ -96,7 +97,9 @@ class DarkThemes {
       outline: AppColors.bordercontainercolorDark,
       seedColor: AppColors.primaryColor,
       brightness: Brightness.dark,
-    ),
+    ).copyWith(
+  surface: AppColors.containercolorDark,
+),
     useMaterial3: true,
     scaffoldBackgroundColor: AppColors.backgroundcolorDark,
     fontFamily: FontsApp.mainFontFrame,
@@ -153,14 +156,14 @@ class DarkThemes {
       contentPadding: StyleApp.inputPadding,
     ),
 
-   extensions: [
-  OtpTheme(
-    fillColor: AppColors.containercolorDark,
-    borderColor: AppColors.bordercontainercolorDark,
-    selectedColor: AppColors.primaryColor,
-    textColor: AppColors.textcolorDark,
-    errorColor: AppColors.emergency,
-  ),
-],
+    extensions: [
+      OtpTheme(
+        fillColor: AppColors.containercolorDark,
+        borderColor: AppColors.bordercontainercolorDark,
+        selectedColor: AppColors.primaryColor,
+        textColor: AppColors.textcolorDark,
+        errorColor: AppColors.emergency,
+      ),
+    ],
   );
 }
