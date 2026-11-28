@@ -22,6 +22,7 @@ class FakeData {
       patientId: 'p1',
       type: CommandType.needs,
       title: 'Water',
+      iconKey: "water",
       requestedAt: DateTime.now().subtract(const Duration(minutes: 5)),
     ),
     CommandRequest(
@@ -29,15 +30,17 @@ class FakeData {
       patientId: 'p2',
       type: CommandType.emergency,
       title: 'Emergency',
-      requestedAt: DateTime.now().subtract(const Duration(minutes: 2)),
+      requestedAt: DateTime.now().subtract(const Duration(minutes: 2)), iconKey: '',
     ),
     CommandRequest(
       id: 'r3',
       patientId: 'p1',
       type: CommandType.comfort,
       title: 'Adjust pillow',
+      iconKey: "pillow",
       requestedAt: DateTime.now().subtract(const Duration(hours: 3)),
-      executedAt: DateTime.now().subtract(const Duration(hours: 2, minutes: 50)),
+      executedAt: DateTime.now().subtract(const Duration(hours: 2, minutes: 50)), 
     ),
   ];
+
 }

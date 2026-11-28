@@ -69,6 +69,7 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
       patientId: DeviceSession.patientId,
       type: command.category,
       title: command.title,
+      iconKey:command.iconKey,
     );
     _showSent(command.title);
   }
@@ -91,7 +92,7 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
       final left = (_emergencyCountdown ?? 1) - 1;
       if (left <= 0) {
         timer.cancel();
-        _confirmEmergency();
+        _confirmEmergency('emergency');
       } else {
         setState(() => _emergencyCountdown = left);
       }
@@ -109,12 +110,13 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
     );
   }
 
-  void _confirmEmergency() {
+  void _confirmEmergency(String iconkey) {
     final title = LocaleKeys.basicCommandsScreen_emergencyCommand.tr();
     RequestsStore.instance.addRequest(
       patientId: DeviceSession.patientId,
       type: CommandType.emergency,
       title: title,
+       iconKey: iconkey,
     );
     setState(() => _emergencyCountdown = null);
     _showSent(title);

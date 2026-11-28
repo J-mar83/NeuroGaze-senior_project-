@@ -47,7 +47,8 @@ class RequestsStore extends ChangeNotifier {
   void addRequest({
     required String patientId,
     required CommandType type,
-    required String title,
+    required String title, 
+    required String iconKey,
   }) {
     _requests.add(
       CommandRequest(
@@ -55,7 +56,8 @@ class RequestsStore extends ChangeNotifier {
         patientId: patientId,
         type: type,
         title: title,
-        requestedAt: DateTime.now(),
+        requestedAt: DateTime.now(), 
+        iconKey: iconKey,
       ),
     );
     notifyListeners();

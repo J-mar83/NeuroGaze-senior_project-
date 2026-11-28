@@ -6,6 +6,7 @@ class CommandRequest {
   final CommandType type;
   final String title;
   final DateTime requestedAt;
+  final String? iconKey;
   DateTime? executedAt;
 
   CommandRequest({
@@ -14,6 +15,7 @@ class CommandRequest {
     required this.type,
     required this.title,
     required this.requestedAt,
+   this.iconKey,
     this.executedAt,
   });
 
