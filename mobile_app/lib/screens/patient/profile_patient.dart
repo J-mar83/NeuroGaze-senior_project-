@@ -173,10 +173,6 @@ class _ProfilePatientState extends State<ProfilePatient> with OrientationAware {
         ),
       );
     }
-
-    nameController.dispose();
-    ageController.dispose();
-    notesController.dispose();
   }
 
   // Patient Avatar

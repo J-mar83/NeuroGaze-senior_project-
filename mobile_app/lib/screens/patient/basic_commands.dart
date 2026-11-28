@@ -197,7 +197,7 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
     final command = commands[index];
     return _card(
       visual: Image.asset(
-        commandIcon(command.iconKey)!,
+        commandIcon(command.iconKey),
         height: iconSize,
         width: iconSize,
         fit: BoxFit.contain,
@@ -260,7 +260,7 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
                     children: [
                       const Icon(Icons.person_outline),
                       const SizedBox(width: 10),
-                      const Text('Profile'),
+                      Text(LocaleKeys.basicCommandsScreen_profile.tr()),
                     ],
                   ),
                 ),
@@ -270,7 +270,7 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
                     children: [
                       const Icon(Icons.settings_outlined),
                       const SizedBox(width: 10),
-                      const Text('Settings'),
+                      Text( LocaleKeys.basicCommandsScreen_setting.tr()),
                     ],
                   ),
                 ),

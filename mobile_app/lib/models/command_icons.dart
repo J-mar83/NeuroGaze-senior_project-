@@ -21,5 +21,5 @@ const Map<String, String> _commandIcons = {
   'family': AssetsApp.family,
   'shawer':AssetsApp.shawer,
 };
-
-String? commandIcon(String key) => _commandIcons[key];
+// لو الأمر ملوش صورة، نرجّع اللوجو بدل null عشان التطبيق ما يقعش
+String commandIcon(String key) => _commandIcons[key] ?? AssetsApp.logo;
