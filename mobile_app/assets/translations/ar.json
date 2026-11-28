@@ -183,7 +183,14 @@
   "dark": "الوضع الداكن",
   "language": "اللغة",
   "arabic": "عربي",
-  "english": "إنجليزي"
+  "english": "إنجليزي",
+  "save": "حفظ",
+  "saved": "تم حفظ الإعدادات",
+  "reset": "استرجاع الافتراضي",
+  "seconds": "ث",
+  "unsavedTitle": "تغييرات غير محفوظة",
+  "unsavedBody": "هل تريد الخروج بدون حفظ التغييرات؟",
+  "discard": "تجاهل"
 },
 
 "ProfilePatient": {

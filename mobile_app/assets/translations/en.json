@@ -183,7 +183,14 @@
     "dark":"Dark Mode",
     "language":"Language",
     "arabic":"AR",
-    "english":"EN"
+    "english":"EN",
+    "save": "Save",
+    "saved": "Settings saved",
+    "reset": "Reset to defaults",
+    "seconds": "s",
+    "unsavedTitle": "Unsaved changes",
+    "unsavedBody": "Leave without saving your changes?",
+    "discard": "Discard"
   },
 
   "ProfilePatient":{
