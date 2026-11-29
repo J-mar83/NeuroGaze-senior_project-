@@ -23,3 +23,5 @@ const Map<String, String> _commandIcons = {
 };
 // لو الأمر ملوش صورة، نرجّع اللوجو بدل null عشان التطبيق ما يقعش
 String commandIcon(String key) => _commandIcons[key] ?? AssetsApp.logo;
+/// كل مفاتيح الأيقونات المتاحة (المرافق بيختار منها لما يضيف أمر جديد)
+List<String> get commandIconKeys => _commandIcons.keys.toList();

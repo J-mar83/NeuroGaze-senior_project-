@@ -53,6 +53,7 @@ abstract class  LocaleKeys {
   static const basicCommandsScreen_menu = 'basicCommandsScreen.menu';
   static const basicCommandsScreen_profile = 'basicCommandsScreen.profile';
   static const basicCommandsScreen_setting = 'basicCommandsScreen.setting';
+  static const basicCommandsScreen_manageCommands = 'basicCommandsScreen.manageCommands';
   static const basicCommandsScreen = 'basicCommandsScreen';
   static const companion_navPatients = 'companion.navPatients';
   static const companion_navActivity = 'companion.navActivity';
@@ -200,5 +201,31 @@ abstract class  LocaleKeys {
   static const linkPatient_torch = 'linkPatient.torch';
   static const linkPatient_scanHint = 'linkPatient.scanHint';
   static const linkPatient = 'linkPatient';
+  static const manageCommands_title = 'manageCommands.title';
+  static const manageCommands_add = 'manageCommands.add';
+  static const manageCommands_addTitle = 'manageCommands.addTitle';
+  static const manageCommands_category = 'manageCommands.category';
+  static const manageCommands_titleAr = 'manageCommands.titleAr';
+  static const manageCommands_titleEn = 'manageCommands.titleEn';
+  static const manageCommands_chooseIcon = 'manageCommands.chooseIcon';
+  static const manageCommands_iconRequired = 'manageCommands.iconRequired';
+  static const manageCommands_required = 'manageCommands.required';
+  static const manageCommands_cancel = 'manageCommands.cancel';
+  static const manageCommands_added = 'manageCommands.added';
+  static const manageCommands_delete = 'manageCommands.delete';
+  static const manageCommands_deleteTitle = 'manageCommands.deleteTitle';
+  static const manageCommands_deleteBody = 'manageCommands.deleteBody';
+  static const manageCommands_deleted = 'manageCommands.deleted';
+  static const manageCommands_usedTimes = 'manageCommands.usedTimes';
+  static const manageCommands_custom = 'manageCommands.custom';
+  static const manageCommands_hidden = 'manageCommands.hidden';
+  static const manageCommands_allHidden = 'manageCommands.allHidden';
+  static const manageCommands_suggestedTitle = 'manageCommands.suggestedTitle';
+  static const manageCommands_suggestedBody = 'manageCommands.suggestedBody';
+  static const manageCommands_apply = 'manageCommands.apply';
+  static const manageCommands_applied = 'manageCommands.applied';
+  static const manageCommands_resetUsage = 'manageCommands.resetUsage';
+  static const manageCommands_resetDone = 'manageCommands.resetDone';
+  static const manageCommands = 'manageCommands';
 
 }

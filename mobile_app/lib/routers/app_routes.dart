@@ -13,4 +13,5 @@ class AppRoutes {
   static const String changedpass = "/ChangedPassScreen";
   static const String settingsPatient = "/PatientSettingsScreen";
   static const String profilePatient = "/ProfilePatient";
+  static const String manageCommands = "/ManageCommandsScreen";
 }

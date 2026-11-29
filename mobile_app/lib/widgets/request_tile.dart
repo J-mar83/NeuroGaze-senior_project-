@@ -4,7 +4,6 @@ import 'package:mobile_app/generated/locale_keys.g.dart';
 import 'package:mobile_app/models/command_request.dart';
 import 'package:mobile_app/models/command_type_ext.dart';
 import 'package:mobile_app/themes/colors_app.dart';
-
 class RequestTile extends StatelessWidget {
   final CommandRequest request;
   final String? patientName; // بيظهر في Activity/History بس

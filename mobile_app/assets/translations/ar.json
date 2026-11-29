@@ -6,9 +6,9 @@
     "mode": "تغيير الوضع"
   },
 
-  "chooseScreen":{
-    "patient":"المريض",
-    "companion":"المرافق"
+  "chooseScreen": {
+    "patient": "المريض",
+    "companion": "المرافق"
   },
 
   "loginScreen": {
@@ -45,7 +45,7 @@
     "hintemergency": "رقم الطوارئ",
     "askaccount": "لديك حساب بالفعل؟",
     "signin": "تسجيل الدخول",
-    "register":"إنشاء حساب"
+    "register": "إنشاء حساب"
   },
 
   "basicCommandsScreen": {
@@ -55,9 +55,10 @@
     "comfortCommand": "الراحة",
     "talkCommand": "التحدث",
     "emergencyCommand": "الطوارئ",
-    "menu":"مينيو",
-    "profile":"الملف الشخصي",
-    "setting":"الاعدادات"
+    "menu": "مينيو",
+    "profile": "الملف الشخصي",
+    "setting": "الاعدادات",
+     "manageCommands": "إدارة الأوامر"
   },
 
   "companion": {
@@ -123,7 +124,7 @@
     "no": "لا",
     "thanks": "شكراً",
     "family": "اتصل بعائلتي",
-    "shawer":"استحمام"
+    "shawer": "استحمام"
   },
 
   "patientScreen": {
@@ -136,85 +137,85 @@
     "cancel": "إلغاء",
     "emergencyCancelled": "تم إلغاء الطوارئ"
   },
-  
-  "passSuccess":{
-    "change":" تغيير كلمة المرور!",
-    "DescriptionChange":"تم تغيير كلمة المرور بنجاح.",
-    "button":"العودة إلى تسجيل الدخول"
+
+  "passSuccess": {
+    "change": " تغيير كلمة المرور!",
+    "DescriptionChange": "تم تغيير كلمة المرور بنجاح.",
+    "button": "العودة إلى تسجيل الدخول"
   },
 
-  "forgetPass":{
-   "title":"نسيت كلمة المرور؟",
-   "descriptionForget":"لا تقلق! يحدث ذلك. يُرجى إدخال البريد الإلكتروني المرتبط بحسابك.",
-   "labelForget":"أدخل بريدك الإلكتروني",
-   "buttonForget":"إرسال الرمز"
+  "forgetPass": {
+    "title": "نسيت كلمة المرور؟",
+    "descriptionForget": "لا تقلق! يحدث ذلك. يُرجى إدخال البريد الإلكتروني المرتبط بحسابك.",
+    "labelForget": "أدخل بريدك الإلكتروني",
+    "buttonForget": "إرسال الرمز"
   },
 
-  "otp":{
-    "title":"التحقق من الرمز",
-    "descriptionOtp":"أدخل رمز التحقق الذي أرسلناه للتو إلى بريدك الإلكتروني.",
-    "buttonOtp":"تحقق",
-    "askCode":"لم يصلك الرمز؟",
-    "resend":"إعادة الإرسال"
+  "otp": {
+    "title": "التحقق من الرمز",
+    "descriptionOtp": "أدخل رمز التحقق الذي أرسلناه للتو إلى بريدك الإلكتروني.",
+    "buttonOtp": "تحقق",
+    "askCode": "لم يصلك الرمز؟",
+    "resend": "إعادة الإرسال"
   },
 
- "NewPass":{
-    "title":"إنشاء كلمة مرور جديدة",
-    "descriptionNew":"يجب أن تكون كلمة المرور الجديدة مختلفة عن كلمات المرور التي استخدمتها سابقًا.",
-    "labelNewPass":"كلمة المرور الجديدة",
-    "labelComfirm":"تأكيد كلمة المرور",
-    "buttonNew":"إعادة تعيين كلمة المرور",
-    "notMatch":"كلمتا المرور غير متطابقتين!"
+  "NewPass": {
+    "title": "إنشاء كلمة مرور جديدة",
+    "descriptionNew": "يجب أن تكون كلمة المرور الجديدة مختلفة عن كلمات المرور التي استخدمتها سابقًا.",
+    "labelNewPass": "كلمة المرور الجديدة",
+    "labelComfirm": "تأكيد كلمة المرور",
+    "buttonNew": "إعادة تعيين كلمة المرور",
+    "notMatch": "كلمتا المرور غير متطابقتين!"
   },
 
   "SettingsPatient": {
-  "title": "إعدادات المريض",
-  "descripte": "هل أنت متأكد أنك تريد تسجيل الخروج؟",
-  "cancel": "إلغاء",
-  "logoutButton": "تسجيل الخروج",
-  "type": "مريض",
-  "Eye": "إعدادات تتبع حركة العين",
-  "titleEye": "مدة التحديد العادية",
-  "descriptionDwell": "المدة التي يجب أن تنظر خلالها إلى البطاقة حتى يتم تحديدها.",
-  "titleEmergency": "مدة تفعيل الطوارئ",
-  "descripteEmergency": "مدة نظر أطول لتفعيل حالة الطوارئ.",
-  "titleEmergencyCancel": "مدة إلغاء الطوارئ",
-  "descripteEmergencyCancel": "الوقت المتاح لإلغاء طلب الطوارئ.",
-  "dark": "الوضع الداكن",
-  "language": "اللغة",
-  "arabic": "عربي",
-  "english": "إنجليزي",
-  "save": "حفظ",
-  "saved": "تم حفظ الإعدادات",
-  "reset": "استرجاع الافتراضي",
-  "seconds": "ث",
-  "unsavedTitle": "تغييرات غير محفوظة",
-  "unsavedBody": "هل تريد الخروج بدون حفظ التغييرات؟",
-  "discard": "تجاهل"
-},
+    "title": "إعدادات المريض",
+    "descripte": "هل أنت متأكد أنك تريد تسجيل الخروج؟",
+    "cancel": "إلغاء",
+    "logoutButton": "تسجيل الخروج",
+    "type": "مريض",
+    "Eye": "إعدادات تتبع حركة العين",
+    "titleEye": "مدة التحديد العادية",
+    "descriptionDwell": "المدة التي يجب أن تنظر خلالها إلى البطاقة حتى يتم تحديدها.",
+    "titleEmergency": "مدة تفعيل الطوارئ",
+    "descripteEmergency": "مدة نظر أطول لتفعيل حالة الطوارئ.",
+    "titleEmergencyCancel": "مدة إلغاء الطوارئ",
+    "descripteEmergencyCancel": "الوقت المتاح لإلغاء طلب الطوارئ.",
+    "dark": "الوضع الداكن",
+    "language": "اللغة",
+    "arabic": "عربي",
+    "english": "إنجليزي",
+    "save": "حفظ",
+    "saved": "تم حفظ الإعدادات",
+    "reset": "استرجاع الافتراضي",
+    "seconds": "ث",
+    "unsavedTitle": "تغييرات غير محفوظة",
+    "unsavedBody": "هل تريد الخروج بدون حفظ التغييرات؟",
+    "discard": "تجاهل"
+  },
 
-"ProfilePatient": {
-  "title": "الملف الشخصي للمريض",
-  "edit": "تعديل الملف الشخصي للمريض",
-  "fullName": "الاسم بالكامل",
-  "validateName": "من فضلك أدخل اسم المريض",
-  "age": "العمر",
-  "validateAge": "من فضلك أدخل عمرًا صحيحًا",
-  "notes": "ملاحظات",
-  "validatenotes": "لا توجد ملاحظات متاحة",
-  "cancel": "إلغاء",
-  "saveChange": "حفظ التغييرات",
-  "updateProfile": "تم تحديث الملف الشخصي بنجاح",
-  "changePhoto": "تغيير الصورة",
-  "labeledit": "تعديل الملف الشخصي",
-  "patient": "المريض",
-  "linkCode": "رمز ربط مقدم الرعاية",
-  "copyCode": "نسخ الرمز",
-  "copiedCode": "تم نسخ الرمز",
-  "qrTitle": "QR Code المريض",
-  "qrHint": "امسحه من تطبيق المرافق",
-  "close": "إغلاق"
-},
+  "ProfilePatient": {
+    "title": "الملف الشخصي للمريض",
+    "edit": "تعديل الملف الشخصي للمريض",
+    "fullName": "الاسم بالكامل",
+    "validateName": "من فضلك أدخل اسم المريض",
+    "age": "العمر",
+    "validateAge": "من فضلك أدخل عمرًا صحيحًا",
+    "notes": "ملاحظات",
+    "validatenotes": "لا توجد ملاحظات متاحة",
+    "cancel": "إلغاء",
+    "saveChange": "حفظ التغييرات",
+    "updateProfile": "تم تحديث الملف الشخصي بنجاح",
+    "changePhoto": "تغيير الصورة",
+    "labeledit": "تعديل الملف الشخصي",
+    "patient": "المريض",
+    "linkCode": "رمز ربط مقدم الرعاية",
+    "copyCode": "نسخ الرمز",
+    "copiedCode": "تم نسخ الرمز",
+    "qrTitle": "QR Code المريض",
+    "qrHint": "امسحه من تطبيق المرافق",
+    "close": "إغلاق"
+  },
 
   "linkPatient": {
     "title": "ربط مريض جديد",
@@ -231,5 +232,33 @@
     "alreadyLinked": "المريض مربوط بالفعل",
     "torch": "الكشاف",
     "scanHint": "وجّه الكاميرا على QR Code اللي على جهاز المريض"
+  },
+
+  "manageCommands": {
+    "title": "إدارة الأوامر",
+    "add": "إضافة",
+    "addTitle": "إضافة أمر جديد",
+    "category": "الفئة",
+    "titleAr": "الاسم (عربي)",
+    "titleEn": "الاسم (إنجليزي)",
+    "chooseIcon": "اختر أيقونة",
+    "iconRequired": "من فضلك اختر أيقونة",
+    "required": "مطلوب",
+    "cancel": "إلغاء",
+    "added": "تمت إضافة الأمر",
+    "delete": "حذف",
+    "deleteTitle": "حذف الأمر؟",
+    "deleteBody": "سيتم حذف \"{}\" نهائياً.",
+    "deleted": "تم حذف الأمر",
+    "usedTimes": "استُخدم {} مرة",
+    "custom": "مخصص",
+    "hidden": "مخفي",
+    "allHidden": "كل الأوامر هنا مخفية. المريض هيشوف صفحة فاضية.",
+    "suggestedTitle": "ترتيب مقترح حسب الاستخدام",
+    "suggestedBody": "الأوامر الأكثر استخداماً الأول، عشان المريض يوصلها أسرع.",
+    "apply": "تطبيق",
+    "applied": "تم تطبيق الترتيب الجديد",
+    "resetUsage": "تصفير الإحصائيات",
+    "resetDone": "تم تصفير الإحصائيات"
   }
 }

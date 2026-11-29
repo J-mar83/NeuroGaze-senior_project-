@@ -57,7 +57,8 @@
     "emergencyCommand": "Emergency",
     "menu": "menu",
     "profile": "Profile",
-    "setting": "Settings"
+    "setting": "Settings",
+    "manageCommands": "Manage commands"
   },
 
   "companion": {
@@ -231,5 +232,35 @@
     "alreadyLinked": "This patient is already linked",
     "torch": "Flashlight",
     "scanHint": "Point the camera at the QR code on the patient device"
+  },
+
+
+
+  "manageCommands": {
+    "title": "Manage commands",
+    "add": "Add",
+    "addTitle": "Add a new command",
+    "category": "Category",
+    "titleAr": "Name (Arabic)",
+    "titleEn": "Name (English)",
+    "chooseIcon": "Choose an icon",
+    "iconRequired": "Please choose an icon",
+    "required": "Required",
+    "cancel": "Cancel",
+    "added": "Command added",
+    "delete": "Delete",
+    "deleteTitle": "Delete command?",
+    "deleteBody": "\"{}\" will be removed permanently.",
+    "deleted": "Command deleted",
+    "usedTimes": "Used {} times",
+    "custom": "Custom",
+    "hidden": "Hidden",
+    "allHidden": "All commands here are hidden. The patient will see an empty page.",
+    "suggestedTitle": "Suggested order by usage",
+    "suggestedBody": "Most used commands first, so the patient reaches them faster.",
+    "apply": "Apply",
+    "applied": "New order applied",
+    "resetUsage": "Reset statistics",
+    "resetDone": "Statistics reset"
   }
 }

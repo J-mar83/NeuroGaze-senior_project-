@@ -17,6 +17,7 @@ import 'package:mobile_app/screens/companion/companion_shell.dart';
 import 'package:mobile_app/models/user_role.dart';
 import 'package:mobile_app/screens/companion/patient_details_screen.dart';
 import 'package:mobile_app/screens/companion/request_details_screen.dart';
+import 'package:mobile_app/screens/patient/manage_commands_screen.dart';
 import 'package:mobile_app/utils/orientation_aware.dart';
 
 class RoutersGenerator {
@@ -103,6 +104,11 @@ class RoutersGenerator {
 
           return ProfilePatient(patient: patient);
         },
+      ),
+      GoRoute(
+        name: AppRoutes.manageCommands,
+        path: AppRoutes.manageCommands,
+        builder: (context, state) => const ManageCommandsScreen(),
       ),
     ],
   );

@@ -1,4 +1,3 @@
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:mobile_app/generated/locale_keys.g.dart';
@@ -12,6 +11,7 @@ class PatientHeader extends StatelessWidget {
   final VoidCallback onLogoLongPress;
   final VoidCallback onProfile;
   final VoidCallback onSettings;
+  final VoidCallback onManageCommands;
 
   const PatientHeader({
     super.key,
@@ -21,6 +21,7 @@ class PatientHeader extends StatelessWidget {
     required this.onLogoLongPress,
     required this.onProfile,
     required this.onSettings,
+    required this.onManageCommands,
   });
 
   @override
@@ -41,7 +42,11 @@ class PatientHeader extends StatelessWidget {
               style: theme.textTheme.labelMedium,
             ),
             const SizedBox(width: 12),
-            _CompanionMenu(onProfile: onProfile, onSettings: onSettings),
+            _CompanionMenu(
+              onProfile: onProfile,
+              onSettings: onSettings,
+              onManageCommands: onManageCommands,
+            ),
           ],
         ),
       ],
@@ -53,12 +58,18 @@ class PatientHeader extends StatelessWidget {
 class _CompanionMenu extends StatelessWidget {
   final VoidCallback onProfile;
   final VoidCallback onSettings;
+  final VoidCallback onManageCommands;
 
-  const _CompanionMenu({required this.onProfile, required this.onSettings});
+  const _CompanionMenu({
+    required this.onProfile,
+    required this.onSettings,
+    required this.onManageCommands,
+  });
 
   // keys ثابتة بدل النص المترجم (النص بيتغير مع اللغة)
   static const _profile = 'profile';
   static const _settings = 'settings';
+  static const _commands = 'commands';
 
   @override
   Widget build(BuildContext context) {
@@ -68,10 +79,13 @@ class _CompanionMenu extends StatelessWidget {
       onSelected: (value) {
         if (value == _profile) onProfile();
         if (value == _settings) onSettings();
+        if (value == _commands) onManageCommands();
       },
       itemBuilder: (context) => [
         _item(_profile, Icons.person_outline,
             LocaleKeys.basicCommandsScreen_profile.tr()),
+        _item(_commands, Icons.grid_view_outlined,
+            LocaleKeys.basicCommandsScreen_manageCommands.tr()),
         _item(_settings, Icons.settings_outlined,
             LocaleKeys.basicCommandsScreen_setting.tr()),
       ],

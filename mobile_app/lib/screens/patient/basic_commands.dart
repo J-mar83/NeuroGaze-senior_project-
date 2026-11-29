@@ -21,6 +21,10 @@ import 'package:mobile_app/widgets/patient/emergency_countdown.dart';
 import 'package:mobile_app/widgets/patient/patient_bottom_row.dart';
 import 'package:mobile_app/widgets/patient/patient_header.dart';
 import 'package:mobile_app/widgets/patient/sent_message.dart';
+
+/// شاشة أوامر المريض (landscape).
+/// الملف ده فيه المنطق بس (الصفحات، الإرسال، الطوارئ)،
+/// والأشكال نفسها في lib/widgets/patient/
 class BasicCommands extends StatefulWidget {
   const BasicCommands({super.key});
 
@@ -77,13 +81,15 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
   // ---------- إرسال أمر ----------
 
   void _send(Command command) {
+    final title = command.titleFor(context.locale.languageCode);
     RequestsStore.instance.addRequest(
       patientId: DeviceSession.patientId,
       type: command.category,
-      title: command.title,
+      title: title,
       iconKey: command.iconKey,
     );
-    _showSent(command.title);
+    CommandsStore.instance.recordUsage(command.id); // للإحصائيات (C3)
+    _showSent(title);
   }
 
   // رسالة "تم الإرسال" ثانيتين تقريباً، وبعدها نرجع للفئات
@@ -173,6 +179,9 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
 
   void _openSettings() => context.pushNamed(AppRoutes.settingsPatient);
 
+  void _openManageCommands() =>
+      context.pushNamed(AppRoutes.manageCommands);
+
   // ---------- أجزاء الشاشة ----------
 
   String _categoryImage(CommandType type) => switch (type) {
@@ -204,7 +213,7 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
     final command = commands[index];
     return CommandCard(
       image: commandIcon(command.iconKey),
-      title: command.title,
+      title: command.titleFor(context.locale.languageCode),
       iconSize: iconSize,
       dwell: dwell,
       onActivated: () => _send(command),
@@ -286,6 +295,7 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
                     onLogoLongPress: _logout,
                     onProfile: _openProfile,
                     onSettings: _openSettings,
+                    onManageCommands: _openManageCommands,
                   ),
                   const SizedBox(height: 10),
                   Expanded(
