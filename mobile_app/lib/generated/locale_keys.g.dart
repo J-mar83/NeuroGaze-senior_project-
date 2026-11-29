@@ -181,6 +181,24 @@ abstract class  LocaleKeys {
   static const ProfilePatient_linkCode = 'ProfilePatient.linkCode';
   static const ProfilePatient_copyCode = 'ProfilePatient.copyCode';
   static const ProfilePatient_copiedCode = 'ProfilePatient.copiedCode';
+  static const ProfilePatient_qrTitle = 'ProfilePatient.qrTitle';
+  static const ProfilePatient_qrHint = 'ProfilePatient.qrHint';
+  static const ProfilePatient_close = 'ProfilePatient.close';
   static const ProfilePatient = 'ProfilePatient';
+  static const linkPatient_title = 'linkPatient.title';
+  static const linkPatient_typeCode = 'linkPatient.typeCode';
+  static const linkPatient_typeCodeSub = 'linkPatient.typeCodeSub';
+  static const linkPatient_scanQr = 'linkPatient.scanQr';
+  static const linkPatient_scanQrSub = 'linkPatient.scanQrSub';
+  static const linkPatient_comingSoon = 'linkPatient.comingSoon';
+  static const linkPatient_dialogTitle = 'linkPatient.dialogTitle';
+  static const linkPatient_link = 'linkPatient.link';
+  static const linkPatient_cancel = 'linkPatient.cancel';
+  static const linkPatient_linked = 'linkPatient.linked';
+  static const linkPatient_notFound = 'linkPatient.notFound';
+  static const linkPatient_alreadyLinked = 'linkPatient.alreadyLinked';
+  static const linkPatient_torch = 'linkPatient.torch';
+  static const linkPatient_scanHint = 'linkPatient.scanHint';
+  static const linkPatient = 'linkPatient';
 
 }

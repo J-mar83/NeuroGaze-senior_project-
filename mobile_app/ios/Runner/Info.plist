@@ -71,6 +71,9 @@
 		<string>en</string>
 		<string>ar</string>
 	</array>
+
+	<key>NSCameraUsageDescription</key>
+    <string>Scan the patient QR code to link the patient</string>
 	
 </dict>
 </plist>

@@ -210,6 +210,26 @@
   "patient": "المريض",
   "linkCode": "رمز ربط مقدم الرعاية",
   "copyCode": "نسخ الرمز",
-  "copiedCode": "تم نسخ الرمز"
-}
+  "copiedCode": "تم نسخ الرمز",
+  "qrTitle": "QR Code المريض",
+  "qrHint": "امسحه من تطبيق المرافق",
+  "close": "إغلاق"
+},
+
+  "linkPatient": {
+    "title": "ربط مريض جديد",
+    "typeCode": "اكتب كود المريض",
+    "typeCodeSub": "موجود على جهاز المريض",
+    "scanQr": "امسح QR Code",
+    "scanQrSub": "باستخدام الكاميرا",
+    "comingSoon": "قريباً",
+    "dialogTitle": "أدخل كود المريض",
+    "link": "ربط",
+    "cancel": "إلغاء",
+    "linked": "تم ربط المريض بنجاح",
+    "notFound": "كود غير صحيح",
+    "alreadyLinked": "المريض مربوط بالفعل",
+    "torch": "الكشاف",
+    "scanHint": "وجّه الكاميرا على QR Code اللي على جهاز المريض"
+  }
 }

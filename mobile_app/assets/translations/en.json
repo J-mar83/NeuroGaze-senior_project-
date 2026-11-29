@@ -6,58 +6,58 @@
     "mode": "Change mode"
   },
 
-  "chooseScreen":{
-    "patient":"Patient",
-    "companion":"Companion"
+  "chooseScreen": {
+    "patient": "Patient",
+    "companion": "Companion"
   },
 
-  "loginScreen":{
-    "welcome":"Welcome Back",
-    "descriptionlogin":"Sign in to continue (caregiver)",
+  "loginScreen": {
+    "welcome": "Welcome Back",
+    "descriptionlogin": "Sign in to continue (caregiver)",
     "descriptionPatient": "Sign in to continue (Patient)",
     "descriptionCompanion": "Sign in to continue (Companion)",
     "hintemail": "Enter your email",
     "hintpassword": "Enter your password",
-    "invalidemail":"Invalid email",
-    "inavlidpass": "Min 6 characters" ,
-    "textforget":"Forget password ?",
-    "buttonlogin":"Sign In",
-    "or":"OR",
-    "buttongoogle":"Continue with Google",
-    "askaccount":"Don't have an account?",
-    "createaccount":"Create Account"
+    "invalidemail": "Invalid email",
+    "inavlidpass": "Min 6 characters",
+    "textforget": "Forget password ?",
+    "buttonlogin": "Sign In",
+    "or": "OR",
+    "buttongoogle": "Continue with Google",
+    "askaccount": "Don't have an account?",
+    "createaccount": "Create Account"
   },
 
-  "registerScreen":{
-    "createaccount":"Create Account",
+  "registerScreen": {
+    "createaccount": "Create Account",
     "descriptionregister": "Caregiver account",
     "descriptionPatient": "Patient account",
     "descriptionCompanion": "Companion account",
     "invalidname": "Please enter your name",
     "passwordsDontMatch": "Passwords do not match",
-    "name":"Full Name",
+    "name": "Full Name",
     "hintemail": "Enter your email",
     "hintpassword": "Enter your password",
     "hintconfirmpass": "Confirm Password",
-    "invalidemail":"Invalid email",
-    "inavlidpass": "Min 6 characters" ,
-    "invalidnum":"Min 12 characters",
+    "invalidemail": "Invalid email",
+    "inavlidpass": "Min 6 characters",
+    "invalidnum": "Min 12 characters",
     "hintemergency": "Emergency number",
     "askaccount": "Have an account?",
-    "signin":"Login",
-    "register":"Sign Up"
+    "signin": "Login",
+    "register": "Sign Up"
   },
 
-  "basicCommandsScreen":{
-    "titleOfPage":"look at a card to open it",
-    "needsCommand":"Needs",
-    "careCommand":"Care",
-    "comfortCommand":"Comfort",
-    "talkCommand":"Talk",
-    "emergencyCommand":"Emergency",
-    "menu":"menu",
-    "profile":"Profile",
-    "setting":"Settings"
+  "basicCommandsScreen": {
+    "titleOfPage": "look at a card to open it",
+    "needsCommand": "Needs",
+    "careCommand": "Care",
+    "comfortCommand": "Comfort",
+    "talkCommand": "Talk",
+    "emergencyCommand": "Emergency",
+    "menu": "menu",
+    "profile": "Profile",
+    "setting": "Settings"
   },
 
   "companion": {
@@ -137,53 +137,53 @@
     "emergencyCancelled": "Emergency cancelled"
   },
 
-  "passSuccess":{
-    "change":"Password Changed!",
-    "DescriptionChange":"Your password has been changed successfully.",
-    "button":"Back to Login"
+  "passSuccess": {
+    "change": "Password Changed!",
+    "DescriptionChange": "Your password has been changed successfully.",
+    "button": "Back to Login"
   },
 
-  "forgetPass":{
-   "title":"Forgot Password?",
-   "descriptionForget":"Don't worry! It occurs. Please enter the email address linked with your account.",
-   "labelForget":"Enter your email",
-   "buttonForget":"Send Code"
+  "forgetPass": {
+    "title": "Forgot Password?",
+    "descriptionForget": "Don't worry! It occurs. Please enter the email address linked with your account.",
+    "labelForget": "Enter your email",
+    "buttonForget": "Send Code"
   },
 
-  "otp":{
-    "title":"OTP Verification",
-   "descriptionOtp":"Enter the verification code we just sent on your email address.",
-   "buttonOtp":"Verify",
-   "askCode":"Didn’t received code?",
-   "resend":"Resend"
+  "otp": {
+    "title": "OTP Verification",
+    "descriptionOtp": "Enter the verification code we just sent on your email address.",
+    "buttonOtp": "Verify",
+    "askCode": "Didn’t received code?",
+    "resend": "Resend"
   },
 
-  "NewPass":{
-    "title":"Create new password",
-   "descriptionNew":"Your new password must be unique from those previously used.",
-   "labelNewPass":"New Password",
-   "labelComfirm":"Confirm Password",
-   "buttonNew":"Reset Password",
-   "notMatch":"This password not match!!! "
+  "NewPass": {
+    "title": "Create new password",
+    "descriptionNew": "Your new password must be unique from those previously used.",
+    "labelNewPass": "New Password",
+    "labelComfirm": "Confirm Password",
+    "buttonNew": "Reset Password",
+    "notMatch": "This password not match!!! "
   },
 
-  "SettingsPatient":{
-    "title":"Patient Settings",
-    "descripte":"Are you sure you want to logout?",
-    "cancel":"Cancel",
-    "logoutButton":"Log out",
-    "type":"Patient",
-    "Eye":"Eye Tracking Settings",
-    "titleEye":"Normal Dwell Time",
-    "descriptionDwell":"How long you need to look at a card to select it.",
-    "titleEmergency":"Emergency Dwell Time",
-    "descripteEmergency":"Longer looking time to activate emergency.",
-    "titleEmergencyCancel":"Emergency Cancel Time",
-    "descripteEmergencyCancel":"Time allowed to cancel an emergency request.",
-    "dark":"Dark Mode",
-    "language":"Language",
-    "arabic":"AR",
-    "english":"EN",
+  "SettingsPatient": {
+    "title": "Patient Settings",
+    "descripte": "Are you sure you want to logout?",
+    "cancel": "Cancel",
+    "logoutButton": "Log out",
+    "type": "Patient",
+    "Eye": "Eye Tracking Settings",
+    "titleEye": "Normal Dwell Time",
+    "descriptionDwell": "How long you need to look at a card to select it.",
+    "titleEmergency": "Emergency Dwell Time",
+    "descripteEmergency": "Longer looking time to activate emergency.",
+    "titleEmergencyCancel": "Emergency Cancel Time",
+    "descripteEmergencyCancel": "Time allowed to cancel an emergency request.",
+    "dark": "Dark Mode",
+    "language": "Language",
+    "arabic": "AR",
+    "english": "EN",
     "save": "Save",
     "saved": "Settings saved",
     "reset": "Reset to defaults",
@@ -193,23 +193,43 @@
     "discard": "Discard"
   },
 
-  "ProfilePatient":{
-    "title":"Patient Profile",
-    "edit":"Edit Patient Profile",
-    "fullName":"Full Name",
-    "validateName":"Please enter patient name",
-    "age":"Age",
-    "validateAge":"Please enter a valid age",
-    "notes":"Notes",
-    "validatenotes":"No notes available",
-    "cancel":"Cancel",
-    "saveChange":"Save Changes",
-    "updateProfile":"Profile updated successfully",
-    "changePhoto":"Change photo",
-    "labeledit":"Edit Profile",
-    "patient":"Patient",
-    "linkCode":"Caregiver Link Code",
-    "copyCode":"Copy code",
-    "copiedCode":"Code copied"
+  "ProfilePatient": {
+    "title": "Patient Profile",
+    "edit": "Edit Patient Profile",
+    "fullName": "Full Name",
+    "validateName": "Please enter patient name",
+    "age": "Age",
+    "validateAge": "Please enter a valid age",
+    "notes": "Notes",
+    "validatenotes": "No notes available",
+    "cancel": "Cancel",
+    "saveChange": "Save Changes",
+    "updateProfile": "Profile updated successfully",
+    "changePhoto": "Change photo",
+    "labeledit": "Edit Profile",
+    "patient": "Patient",
+    "linkCode": "Caregiver Link Code",
+    "copyCode": "Copy code",
+    "copiedCode": "Code copied",
+    "qrTitle": "Patient QR code",
+    "qrHint": "Scan this from the companion app",
+    "close": "Close"
+  },
+
+  "linkPatient": {
+    "title": "Link a new patient",
+    "typeCode": "Type patient code",
+    "typeCodeSub": "Shown on the patient device",
+    "scanQr": "Scan QR code",
+    "scanQrSub": "Use the camera",
+    "comingSoon": "Coming soon",
+    "dialogTitle": "Enter patient code",
+    "link": "Link",
+    "cancel": "Cancel",
+    "linked": "Patient linked successfully",
+    "notFound": "Invalid code",
+    "alreadyLinked": "This patient is already linked",
+    "torch": "Flashlight",
+    "scanHint": "Point the camera at the QR code on the patient device"
   }
 }
