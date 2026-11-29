@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'dart:ui' as ui;
 import 'package:go_router/go_router.dart';
 import 'package:mobile_app/data/commands_store.dart';
 import 'package:mobile_app/data/device_session.dart';
@@ -17,8 +16,11 @@ import 'package:mobile_app/routers/app_routes.dart';
 import 'package:mobile_app/themes/assets_app.dart';
 import 'package:mobile_app/themes/style_app.dart';
 import 'package:mobile_app/utils/orientation_aware.dart';
-import 'package:mobile_app/widgets/gaze_button.dart';
-
+import 'package:mobile_app/widgets/patient/command_card.dart';
+import 'package:mobile_app/widgets/patient/emergency_countdown.dart';
+import 'package:mobile_app/widgets/patient/patient_bottom_row.dart';
+import 'package:mobile_app/widgets/patient/patient_header.dart';
+import 'package:mobile_app/widgets/patient/sent_message.dart';
 class BasicCommands extends StatefulWidget {
   const BasicCommands({super.key});
 
@@ -44,7 +46,7 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
     super.dispose();
   }
 
-  // ---------- أفعال المريض ----------
+  // ---------- التنقل بين الصفحات ----------
 
   void _previous(int page, int pageCount) {
     if (_sentTitle != null) return;
@@ -65,6 +67,15 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
     setState(() => _page = (page + 1) % pageCount);
   }
 
+  void _openCategory(CommandType category) {
+    setState(() {
+      _category = category;
+      _page = 0;
+    });
+  }
+
+  // ---------- إرسال أمر ----------
+
   void _send(Command command) {
     RequestsStore.instance.addRequest(
       patientId: DeviceSession.patientId,
@@ -75,7 +86,23 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
     _showSent(command.title);
   }
 
-  // الطوارئ: بعد التثبيت بنبدأ عدّاد، والمريض ممكن يلغي قبل ما يخلص
+  // رسالة "تم الإرسال" ثانيتين تقريباً، وبعدها نرجع للفئات
+  void _showSent(String title) {
+    setState(() => _sentTitle = title);
+    _resetTimer?.cancel();
+    _resetTimer = Timer(const Duration(milliseconds: 1800), () {
+      if (!mounted) return;
+      setState(() {
+        _sentTitle = null;
+        _category = null;
+        _page = 0;
+      });
+    });
+  }
+
+  // ---------- الطوارئ ----------
+
+  // بعد التثبيت بنبدأ عدّاد، والمريض ممكن يلغي قبل ما يخلص
   void _startEmergencyCountdown() {
     if (_emergencyCountdown != null) return; // العدّاد شغال بالفعل
     _resetTimer?.cancel(); // لو كانت شاشة "تم الإرسال" ظاهرة
@@ -93,7 +120,7 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
       final left = (_emergencyCountdown ?? 1) - 1;
       if (left <= 0) {
         timer.cancel();
-        _confirmEmergency('emergency');
+        _confirmEmergency();
       } else {
         setState(() => _emergencyCountdown = left);
       }
@@ -111,66 +138,52 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
     );
   }
 
-  void _confirmEmergency(String iconkey) {
+  void _confirmEmergency() {
     final title = LocaleKeys.basicCommandsScreen_emergencyCommand.tr();
     RequestsStore.instance.addRequest(
       patientId: DeviceSession.patientId,
       type: CommandType.emergency,
       title: title,
-      iconKey: iconkey,
+      iconKey: 'emergency',
     );
     setState(() => _emergencyCountdown = null);
     _showSent(title);
   }
 
-  // رسالة "تم الإرسال" ثانيتين تقريباً، وبعدها نرجع للفئات
-  void _showSent(String title) {
-    setState(() => _sentTitle = title);
-    _resetTimer?.cancel();
-    _resetTimer = Timer(const Duration(milliseconds: 1800), () {
-      if (!mounted) return;
-      setState(() {
-        _sentTitle = null;
-        _category = null;
-        _page = 0;
-      });
-    });
+  // ---------- قائمة المرافق ----------
+
+  Future<void> _logout() async {
+    await DeviceSession.clear();
+    if (!mounted) return;
+    context.goNamed(AppRoutes.chooseScreen);
   }
 
-  // ---------- أجزاء الشاشة ----------
-
-  String _categoryImage(CommandType type) => switch (type) {
-    CommandType.needs => AssetsApp.needs,
-    CommandType.care => AssetsApp.care,
-    CommandType.comfort => AssetsApp.comfort,
-    CommandType.talk => AssetsApp.talk,
-    CommandType.emergency => AssetsApp.needs, // مش بيتعرض كفئة
-  };
-
-  Widget _card({
-    required Widget visual,
-    required String title,
-    required Duration dwell,
-    required VoidCallback onActivated,
-  }) {
-    return GazeButton(
-      dwell: dwell,
-      onActivated: onActivated,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Flexible(child: visual),
-          const SizedBox(height: 12),
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-        ],
+  void _openProfile() {
+    context.pushNamed(
+      AppRoutes.profilePatient,
+      extra: Patient(
+        id: DeviceSession.patientId,
+        name: '',
+        age: 0,
+        notes: '',
+        linkCode: '',
       ),
     );
   }
 
+  void _openSettings() => context.pushNamed(AppRoutes.settingsPatient);
+
+  // ---------- أجزاء الشاشة ----------
+
+  String _categoryImage(CommandType type) => switch (type) {
+        CommandType.needs => AssetsApp.needs,
+        CommandType.care => AssetsApp.care,
+        CommandType.comfort => AssetsApp.comfort,
+        CommandType.talk => AssetsApp.talk,
+        CommandType.emergency => AssetsApp.needs, // مش بيتعرض كفئة
+      };
+
+  /// كارت واحد: فئة (لو لسه ما اخترناش فئة) أو أمر
   Widget _buildSlot(
     int index,
     List<Command> commands,
@@ -179,267 +192,60 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
   ) {
     if (_category == null) {
       final category = CommandsStore.categories[index];
-      return _card(
-        visual: Image.asset(
-          _categoryImage(category),
-          height: iconSize,
-          fit: BoxFit.contain,
-        ),
+      return CommandCard(
+        image: _categoryImage(category),
         title: category.label,
+        iconSize: iconSize,
         dwell: dwell,
-        onActivated: () => setState(() {
-          _category = category;
-          _page = 0;
-        }),
+        onActivated: () => _openCategory(category),
       );
     }
 
     final command = commands[index];
-    return _card(
-      visual: Image.asset(
-        commandIcon(command.iconKey),
-        height: iconSize,
-        width: iconSize,
-        fit: BoxFit.contain,
-      ),
+    return CommandCard(
+      image: commandIcon(command.iconKey),
       title: command.title,
+      iconSize: iconSize,
       dwell: dwell,
       onActivated: () => _send(command),
     );
   }
 
-  Widget _buildHeader(ThemeData theme, int page, int pageCount) {
-    final title = _category == null
-        ? LocaleKeys.basicCommandsScreen_titleOfPage.tr()
-        : _category!.label;
+  /// الجزء اللي في النص: رسالة الإرسال، أو "مفيش أوامر"، أو كارتين
+  Widget _buildBody({
+    required List<Command> commands,
+    required int itemCount,
+    required int start,
+    required double iconSize,
+    required Duration dwell,
+  }) {
+    if (_sentTitle != null) return SentMessage(title: _sentTitle!);
+
+    if (itemCount == 0) {
+      return Center(
+        child: Text(
+          LocaleKeys.patientScreen_noCommands.tr(),
+          style: Theme.of(context).textTheme.titleLarge,
+        ),
+      );
+    }
 
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        GestureDetector(
-          onLongPress: () async {
-            await DeviceSession.clear();
-            if (!mounted) return;
-            context.goNamed(AppRoutes.chooseScreen);
-          },
-          child: Image.asset(AssetsApp.logo, width: 50, height: 50),
-        ),
-
-        Row(
-          children: [
-            Text(
-              '$title  ${page + 1}/$pageCount',
-              style: theme.textTheme.labelMedium,
-            ),
-
-            const SizedBox(width: 12),
-
-            PopupMenuButton<String>(
-              icon: const Icon(Icons.menu, size: 30),
-              tooltip: LocaleKeys.basicCommandsScreen_menu.tr(),
-              onSelected: (value) {
-                if (value == LocaleKeys.basicCommandsScreen_profile.tr()) {
-                  context.pushNamed(
-                    AppRoutes.profilePatient,
-                    extra: Patient(
-                      id: DeviceSession.patientId,
-                      name: '',
-                      age: 0,
-                      notes: '',
-                      linkCode: '',
-                    ),
-                  );
-                } else if (value == LocaleKeys.basicCommandsScreen_setting.tr()) {
-                  context.pushNamed(AppRoutes.settingsPatient);
-                }
-              },
-              itemBuilder: (context) => [
-                PopupMenuItem(
-                  value:LocaleKeys.basicCommandsScreen_profile.tr(),
-                  child: Row(
-                    children: [
-                      const Icon(Icons.person_outline),
-                      const SizedBox(width: 10),
-                      Text(LocaleKeys.basicCommandsScreen_profile.tr()),
-                    ],
-                  ),
-                ),
-                PopupMenuItem(
-                  value: LocaleKeys.basicCommandsScreen_setting.tr(),
-                  child: Row(
-                    children: [
-                      const Icon(Icons.settings_outlined),
-                      const SizedBox(width: 10),
-                      Text( LocaleKeys.basicCommandsScreen_setting.tr()),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ],
+        Expanded(child: _buildSlot(start, commands, iconSize, dwell)),
+        const SizedBox(width: 12),
+        Expanded(
+          child: start + 1 < itemCount
+              ? _buildSlot(start + 1, commands, iconSize, dwell)
+              : const SizedBox(),
         ),
       ],
-    );
-  }
-
-  Widget _buildSent(ThemeData theme) {
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(Icons.check_circle, color: Colors.green, size: 72),
-          const SizedBox(height: 12),
-          Text(
-            LocaleKeys.patientScreen_sent.tr(),
-            style: theme.textTheme.titleLarge,
-          ),
-          const SizedBox(height: 6),
-          Text(_sentTitle!, style: theme.textTheme.labelMedium),
-        ],
-      ),
-    );
-  }
-
-  Widget _navButton({
-    required IconData icon,
-    required String label,
-    required Duration dwell,
-    required VoidCallback onActivated,
-  }) {
-    return GazeButton(
-      dwell: dwell,
-      onActivated: onActivated,
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, size: 20),
-          const SizedBox(width: 8),
-          Text(label, style: Theme.of(context).textTheme.bodySmall),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildBottomRow(
-    ThemeData theme,
-    double height,
-    Duration dwell,
-    Duration emergencyDwell,
-    int page,
-    int pageCount,
-  ) {
-    final showPrevious = _category != null || pageCount > 1;
-    final showNext = pageCount > 1;
-    final previousLabel = (_category != null && page == 0)
-        ? LocaleKeys.patientScreen_back.tr()
-        : LocaleKeys.patientScreen_previous.tr();
-
-    // الصف ده دايماً LTR: السابق على شمال الشاشة والتالي على اليمين،
-    // حتى لو اللغة عربي (من غير كده Flutter بيقلب الترتيب)
-    return SizedBox(
-      height: height,
-      child: Directionality(
-        textDirection: ui.TextDirection.ltr,
-        child: Row(
-          children: [
-            Expanded(
-              flex: 3,
-              child: showPrevious
-                  ? _navButton(
-                      icon: Icons.arrow_back_ios_new,
-                      label: previousLabel,
-                      dwell: dwell,
-                      onActivated: () => _previous(page, pageCount),
-                    )
-                  : const SizedBox(),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              flex: 4,
-              child: GazeButton(
-                color: const Color(0xFFB75151),
-                progressColor: Colors.white,
-                dwell: emergencyDwell, // أطول عشان ما يتفعّلش بالغلط
-                onActivated: _startEmergencyCountdown,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    const Icon(
-                      Icons.warning_rounded,
-                      color: Colors.white,
-                      size: 24,
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      LocaleKeys.basicCommandsScreen_emergencyCommand.tr(),
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: Colors.white,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              flex: 3,
-              child: showNext
-                  ? _navButton(
-                      icon: Icons.arrow_forward_ios,
-                      label: LocaleKeys.patientScreen_next.tr(),
-                      dwell: dwell,
-                      onActivated: () => _next(page, pageCount),
-                    )
-                  : const SizedBox(),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildEmergencyCountdown(ThemeData theme, Size size, Duration dwell) {
-    return Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(Icons.warning_rounded, color: Color(0xFFB75151), size: 56),
-          const SizedBox(height: 8),
-          Text(
-            LocaleKeys.patientScreen_emergencyCountdown.tr(),
-            style: theme.textTheme.titleLarge,
-            textAlign: TextAlign.center,
-          ),
-          Text(
-            '$_emergencyCountdown',
-            style: theme.textTheme.displayLarge?.copyWith(
-              color: const Color(0xFFB75151),
-            ),
-          ),
-          const SizedBox(height: 12),
-          SizedBox(
-            width: size.width * 0.5,
-            height: size.height * 0.25,
-            child: GazeButton(
-              dwell: dwell,
-              onActivated: _cancelEmergency,
-              child: Center(
-                child: Text(
-                  LocaleKeys.patientScreen_cancel.tr(),
-                  style: theme.textTheme.titleLarge,
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
-    final theme = Theme.of(context);
 
     return Scaffold(
       body: SafeArea(
@@ -451,70 +257,59 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
               final store = CommandsStore.instance;
               final settings = store.settings;
 
+              // الطوارئ شغالة: بنعرض العدّاد بس
               if (_emergencyCountdown != null) {
-                return _buildEmergencyCountdown(theme, size, settings.dwell);
+                return EmergencyCountdown(
+                  secondsLeft: _emergencyCountdown!,
+                  dwell: settings.dwell,
+                  onCancel: _cancelEmergency,
+                );
               }
 
-              final commands = _category == null
-                  ? <Command>[]
-                  : store.enabledIn(_category!);
+              // حساب الصفحات (كارتين في كل صفحة)
+              final commands =
+                  _category == null ? <Command>[] : store.enabledIn(_category!);
               final itemCount = _category == null
                   ? CommandsStore.categories.length
                   : commands.length;
               final pageCount = itemCount == 0 ? 1 : (itemCount + 1) ~/ 2;
               final page = _page >= pageCount ? pageCount - 1 : _page;
-              final start = page * 2;
-              final iconSize = size.height * 0.18;
-
-              final Widget body;
-              if (_sentTitle != null) {
-                body = _buildSent(theme);
-              } else if (itemCount == 0) {
-                body = Center(
-                  child: Text(
-                    LocaleKeys.patientScreen_noCommands.tr(),
-                    style: theme.textTheme.titleLarge,
-                  ),
-                );
-              } else {
-                body = Row(
-                  children: [
-                    Expanded(
-                      child: _buildSlot(
-                        start,
-                        commands,
-                        iconSize,
-                        settings.dwell,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: start + 1 < itemCount
-                          ? _buildSlot(
-                              start + 1,
-                              commands,
-                              iconSize,
-                              settings.dwell,
-                            )
-                          : const SizedBox(),
-                    ),
-                  ],
-                );
-              }
 
               return Column(
                 children: [
-                  _buildHeader(theme, page, pageCount),
+                  PatientHeader(
+                    title: _category == null
+                        ? LocaleKeys.basicCommandsScreen_titleOfPage.tr()
+                        : _category!.label,
+                    page: page,
+                    pageCount: pageCount,
+                    onLogoLongPress: _logout,
+                    onProfile: _openProfile,
+                    onSettings: _openSettings,
+                  ),
                   const SizedBox(height: 10),
-                  Expanded(child: body),
+                  Expanded(
+                    child: _buildBody(
+                      commands: commands,
+                      itemCount: itemCount,
+                      start: page * 2,
+                      iconSize: size.height * 0.18,
+                      dwell: settings.dwell,
+                    ),
+                  ),
                   const SizedBox(height: 10),
-                  _buildBottomRow(
-                    theme,
-                    size.height * 0.14,
-                    settings.dwell,
-                    settings.emergencyDwell,
-                    page,
-                    pageCount,
+                  PatientBottomRow(
+                    height: size.height * 0.14,
+                    dwell: settings.dwell,
+                    emergencyDwell: settings.emergencyDwell,
+                    showPrevious: _category != null || pageCount > 1,
+                    showNext: pageCount > 1,
+                    previousLabel: (_category != null && page == 0)
+                        ? LocaleKeys.patientScreen_back.tr()
+                        : LocaleKeys.patientScreen_previous.tr(),
+                    onPrevious: () => _previous(page, pageCount),
+                    onNext: () => _next(page, pageCount),
+                    onEmergency: _startEmergencyCountdown,
                   ),
                 ],
               );
