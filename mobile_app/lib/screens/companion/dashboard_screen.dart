@@ -2,11 +2,10 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mobile_app/data/patients_store.dart';
-import 'package:mobile_app/data/requests_store.dart';
 import 'package:mobile_app/generated/locale_keys.g.dart';
 import 'package:mobile_app/routers/app_routes.dart';
 import 'package:mobile_app/screens/companion/scan_qr_screen.dart';
-import 'package:mobile_app/widgets/patient/patient_card.dart';
+import 'package:mobile_app/widgets/patient/dashboard_patient_card.dart';
 import 'package:mobile_app/widgets/spacing_widget.dart';
 
 class DashboardScreen extends StatefulWidget {
@@ -132,12 +131,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
             const HeightSpacing(height: 16),
             Expanded(
-              // بيسمع للاتنين: الطلبات (عدد الـ pending) والمرضى (لما حد يتضاف)
+              // بيتحدث لما مريض جديد يتربط
               child: ListenableBuilder(
-                listenable: Listenable.merge([
-                  RequestsStore.instance,
-                  PatientsStore.instance,
-                ]),
+                listenable: PatientsStore.instance,
                 builder: (context, _) {
                   final query = _query.trim().toLowerCase();
                   final filtered = PatientsStore.instance.linked
@@ -163,20 +159,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     ),
                     itemBuilder: (context, index) {
                       final patient = filtered[index];
-                      final pendingCount = RequestsStore.instance
-                          .pendingCountFor(patient.id);
-
-                      return GestureDetector(
+                      return DashboardPatientCard(
+                        patient: patient,
                         onTap: () => context.pushNamed(
                           AppRoutes.patientDetails,
                           pathParameters: {'id': patient.id},
-                        ),
-                        child: InfoCard(
-                          icon: Icons.person,
-                          title: patient.name,
-                          value: pendingCount > 0
-                              ? '$pendingCount ${LocaleKeys.companion_pending.tr()}'
-                              : LocaleKeys.companion_allCaughtUp.tr(),
                         ),
                       );
                     },
