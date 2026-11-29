@@ -227,5 +227,11 @@ abstract class  LocaleKeys {
   static const manageCommands_resetUsage = 'manageCommands.resetUsage';
   static const manageCommands_resetDone = 'manageCommands.resetDone';
   static const manageCommands = 'manageCommands';
+  static const confirmCommand_question = 'confirmCommand.question';
+  static const confirmCommand_send = 'confirmCommand.send';
+  static const confirmCommand_cancel = 'confirmCommand.cancel';
+  static const confirmCommand_lookFor = 'confirmCommand.lookFor';
+  static const confirmCommand_nothingSent = 'confirmCommand.nothingSent';
+  static const confirmCommand = 'confirmCommand';
 
 }

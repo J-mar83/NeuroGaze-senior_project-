@@ -15,8 +15,10 @@ import 'package:mobile_app/models/patient.dart';
 import 'package:mobile_app/routers/app_routes.dart';
 import 'package:mobile_app/themes/assets_app.dart';
 import 'package:mobile_app/themes/style_app.dart';
+import 'package:mobile_app/services/focus_service.dart';
 import 'package:mobile_app/utils/orientation_aware.dart';
 import 'package:mobile_app/widgets/patient/command_card.dart';
+import 'package:mobile_app/widgets/patient/confirm_command.dart';
 import 'package:mobile_app/widgets/patient/emergency_countdown.dart';
 import 'package:mobile_app/widgets/patient/patient_bottom_row.dart';
 import 'package:mobile_app/widgets/patient/patient_header.dart';
@@ -42,6 +44,8 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
   Timer? _resetTimer;
   int? _emergencyCountdown; // لو فيه قيمة: بنعرض عدّاد إلغاء الطوارئ
   Timer? _countdownTimer;
+  Command? _confirming; // لو فيه قيمة: بنعرض شاشة التأكيد (إرسال / إلغاء)
+  bool _checkingFocus = false; // عشان ما يختارش أمرين ورا بعض
 
   @override
   void dispose() {
@@ -80,6 +84,33 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
 
   // ---------- إرسال أمر ----------
 
+  /// المريض ثبّت على أمر: نسأل الـ EEG الأول
+  /// - مركز → يتبعت على طول
+  /// - مش مركز → شاشة التأكيد
+  Future<void> _onCommandChosen(Command command) async {
+    if (_checkingFocus || _sentTitle != null) return;
+    _checkingFocus = true;
+    final focused = await FocusService.isFocused();
+    _checkingFocus = false;
+    if (!mounted) return;
+
+    if (focused) {
+      _send(command);
+    } else {
+      setState(() => _confirming = command);
+    }
+  }
+
+  void _confirmSend() {
+    final command = _confirming;
+    if (command == null) return;
+    setState(() => _confirming = null);
+    _send(command);
+  }
+
+  /// إلغاء: نرجع لنفس الصفحة ومفيش حاجة بتتبعت
+  void _cancelConfirm() => setState(() => _confirming = null);
+
   void _send(Command command) {
     final title = command.titleFor(context.locale.languageCode);
     RequestsStore.instance.addRequest(
@@ -114,6 +145,7 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
     _resetTimer?.cancel(); // لو كانت شاشة "تم الإرسال" ظاهرة
     _countdownTimer?.cancel();
     setState(() {
+      _confirming = null; // الطوارئ أهم من أي تأكيد
       _sentTitle = null;
       _emergencyCountdown =
           CommandsStore.instance.settings.effectiveCancelSeconds;
@@ -216,7 +248,7 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
       title: command.titleFor(context.locale.languageCode),
       iconSize: iconSize,
       dwell: dwell,
-      onActivated: () => _send(command),
+      onActivated: () => _onCommandChosen(command),
     );
   }
 
@@ -255,6 +287,20 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
+
+    // شاشة التأكيد بتاخد الشاشة كلها (من غير padding)
+    final confirming = _confirming;
+    if (confirming != null) {
+      return Scaffold(
+        body: ConfirmCommand(
+          title: confirming.titleFor(context.locale.languageCode),
+          iconKey: confirming.iconKey,
+          dwell: CommandsStore.instance.settings.dwell,
+          onSend: _confirmSend,
+          onCancel: _cancelConfirm,
+        ),
+      );
+    }
 
     return Scaffold(
       body: SafeArea(

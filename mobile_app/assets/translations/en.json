@@ -234,8 +234,6 @@
     "scanHint": "Point the camera at the QR code on the patient device"
   },
 
-
-
   "manageCommands": {
     "title": "Manage commands",
     "add": "Add",
@@ -262,5 +260,13 @@
     "applied": "New order applied",
     "resetUsage": "Reset statistics",
     "resetDone": "Statistics reset"
+  },
+
+  "confirmCommand": {
+    "question": "Send \"{}\" to your companion?",
+    "send": "Send",
+    "cancel": "Cancel",
+    "lookFor": "Look for {} s",
+    "nothingSent": "Nothing is sent"
   }
 }

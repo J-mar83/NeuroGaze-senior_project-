@@ -58,7 +58,7 @@
     "menu": "مينيو",
     "profile": "الملف الشخصي",
     "setting": "الاعدادات",
-     "manageCommands": "إدارة الأوامر"
+    "manageCommands": "إدارة الأوامر"
   },
 
   "companion": {
@@ -260,5 +260,13 @@
     "applied": "تم تطبيق الترتيب الجديد",
     "resetUsage": "تصفير الإحصائيات",
     "resetDone": "تم تصفير الإحصائيات"
+  },
+
+  "confirmCommand": {
+    "question": "إرسال «{}» للمرافق؟",
+    "send": "إرسال",
+    "cancel": "إلغاء",
+    "lookFor": "انظر {} ثانية",
+    "nothingSent": "لن يُرسل شيء"
   }
 }
