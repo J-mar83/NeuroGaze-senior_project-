@@ -18,6 +18,7 @@ Future<void> main() async {
   await DeviceSession.load();
   await AppSettings.load();
   CommandsStore.instance.loadSettingsFromAppSettings();
+  await CommandsStore.instance.loadCommands();
   await setAppOrientation(
     DeviceSession.role == UserRole.patient
         ? ScreenOrientation.landscape
