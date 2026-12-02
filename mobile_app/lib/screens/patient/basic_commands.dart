@@ -234,7 +234,7 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
     if (_category == null) {
       final category = CommandsStore.categories[index];
       return CommandCard(
-        image: _categoryImage(category),
+        image: AssetImage(_categoryImage(category)),
         title: category.label,
         iconSize: iconSize,
         dwell: dwell,
@@ -244,7 +244,7 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
 
     final command = commands[index];
     return CommandCard(
-      image: commandIcon(command.iconKey),
+      image: commandImage(command.iconKey),
       title: command.titleFor(context.locale.languageCode),
       iconSize: iconSize,
       dwell: dwell,

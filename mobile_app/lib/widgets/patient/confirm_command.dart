@@ -98,7 +98,9 @@ class ConfirmCommand extends StatelessWidget {
                 BoxShadow(color: Colors.black26, blurRadius: 16),
               ],
             ),
-            child: Image.asset(commandIcon(iconKey), fit: BoxFit.contain),
+            child: ClipOval(
+              child: Image(image: commandImage(iconKey), fit: BoxFit.cover),
+            ),
           ),
         ),
       ],

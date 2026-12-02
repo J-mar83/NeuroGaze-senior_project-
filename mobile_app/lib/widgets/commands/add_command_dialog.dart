@@ -7,6 +7,7 @@ import 'package:mobile_app/generated/locale_keys.g.dart';
 import 'package:mobile_app/models/command_icons.dart';
 import 'package:mobile_app/models/command_request.dart';
 import 'package:mobile_app/models/command_type_ext.dart';
+import 'package:mobile_app/services/command_photo_service.dart';
 import 'package:mobile_app/widgets/spacing_widget.dart';
 
 /// Dialog إضافة أمر جديد: الفئة + الاسم بالعربي والإنجليزي + أيقونة.
@@ -27,15 +28,36 @@ class _AddCommandDialogState extends State<AddCommandDialog> {
   final _titleEn = TextEditingController();
 
   late CommandType _category = widget.initialCategory;
-  String? _iconKey;
+  String? _iconKey; // أيقونة جاهزة أو "file:..." لصورة من الجهاز
+  String? _photoKey; // الصورة اللي اتختارت من الجهاز (لو فيه)
   bool _showIconError = false;
   bool _saving = false;
+  bool _saved = false; // عشان لو اتلغى نمسح الصورة اللي اتنسخت
 
   @override
   void dispose() {
+    // المرافق اختار صورة وبعدين لغى: نمسحها عشان ما تفضلش واخدة مساحة
+    if (!_saved && _photoKey != null) {
+      CommandPhotoService.delete(_photoKey!);
+    }
     _titleAr.dispose();
     _titleEn.dispose();
     super.dispose();
+  }
+
+  /// يختار صورة من معرض الجهاز
+  Future<void> _pickPhoto() async {
+    final key = await CommandPhotoService.pickFromGallery();
+    if (key == null || !mounted) return; // رجع من غير ما يختار
+
+    // لو كان مختار صورة قبلها، نمسح القديمة
+    if (_photoKey != null) await CommandPhotoService.delete(_photoKey!);
+
+    setState(() {
+      _photoKey = key;
+      _iconKey = key;
+      _showIconError = false;
+    });
   }
 
   Future<void> _save() async {
@@ -50,6 +72,7 @@ class _AddCommandDialogState extends State<AddCommandDialog> {
       titleEn: _titleEn.text.trim(),
       iconKey: _iconKey!,
     );
+    _saved = true;
     if (mounted) Navigator.pop(context, true);
   }
 
@@ -57,8 +80,39 @@ class _AddCommandDialogState extends State<AddCommandDialog> {
       ? LocaleKeys.manageCommands_required.tr()
       : null;
 
+  /// مربع واحد في شبكة الاختيار (أيقونة أو صورة)
+  Widget _buildChoice({
+    required ThemeData theme,
+    required bool selected,
+    required VoidCallback onTap,
+    required Widget child,
+  }) {
+    return InkWell(
+      borderRadius: BorderRadius.circular(12),
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.all(6),
+        decoration: BoxDecoration(
+          color: selected
+              ? theme.colorScheme.primaryContainer
+              : theme.colorScheme.surfaceContainerLow,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(
+            color: selected
+                ? theme.colorScheme.primary
+                : theme.colorScheme.outlineVariant,
+            width: selected ? 2 : 1,
+          ),
+        ),
+        child: child,
+      ),
+    );
+  }
+
   Widget _buildIconPicker(ThemeData theme) {
     final keys = commandIconKeys;
+    // أول مربع: "من الجهاز"، وبعده الصورة المختارة (لو فيه)، وبعدين الأيقونات
+    final extra = _photoKey == null ? 1 : 2;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -71,37 +125,65 @@ class _AddCommandDialogState extends State<AddCommandDialog> {
         SizedBox(
           height: 180,
           child: GridView.builder(
-            itemCount: keys.length,
+            itemCount: keys.length + extra,
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 4,
               mainAxisSpacing: 8,
               crossAxisSpacing: 8,
             ),
             itemBuilder: (context, index) {
-              final key = keys[index];
-              final selected = key == _iconKey;
-              return InkWell(
-                borderRadius: BorderRadius.circular(12),
+              // 1) زرار "من الجهاز"
+              if (index == 0) {
+                return _buildChoice(
+                  theme: theme,
+                  selected: false,
+                  onTap: _pickPhoto,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.add_photo_alternate_outlined,
+                        color: theme.colorScheme.primary,
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        LocaleKeys.manageCommands_fromDevice.tr(),
+                        textAlign: TextAlign.center,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.labelSmall,
+                      ),
+                    ],
+                  ),
+                );
+              }
+
+              // 2) الصورة اللي اتختارت من الجهاز
+              if (_photoKey != null && index == 1) {
+                return _buildChoice(
+                  theme: theme,
+                  selected: _iconKey == _photoKey,
+                  onTap: () => setState(() => _iconKey = _photoKey),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: Image(
+                      image: commandImage(_photoKey!),
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                );
+              }
+
+              // 3) الأيقونات الجاهزة
+              final key = keys[index - extra];
+              return _buildChoice(
+                theme: theme,
+                selected: key == _iconKey,
                 onTap: () => setState(() {
                   _iconKey = key;
                   _showIconError = false;
                 }),
-                child: Container(
-                  padding: const EdgeInsets.all(6),
-                  decoration: BoxDecoration(
-                    color: selected
-                        ? theme.colorScheme.primaryContainer
-                        : theme.colorScheme.surfaceContainerLow,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: selected
-                          ? theme.colorScheme.primary
-                          : theme.colorScheme.outlineVariant,
-                      width: selected ? 2 : 1,
-                    ),
-                  ),
-                  child: Image.asset(commandIcon(key), fit: BoxFit.contain),
-                ),
+                child: Image(image: commandImage(key), fit: BoxFit.contain),
               );
             },
           ),

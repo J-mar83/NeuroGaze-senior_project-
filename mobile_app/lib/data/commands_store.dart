@@ -5,6 +5,7 @@ import 'package:mobile_app/data/app_settings.dart';
 import 'package:mobile_app/models/command.dart';
 import 'package:mobile_app/models/command_request.dart';
 import 'package:mobile_app/models/patient_settings.dart';
+import 'package:mobile_app/services/command_photo_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class CommandsStore extends ChangeNotifier {
@@ -118,6 +119,10 @@ class CommandsStore extends ChangeNotifier {
 
   /// مسح أمر: الأوامر المخصصة بس (الأساسية بتتخفى، ما بتتمسحش)
   Future<void> deleteCustom(String id) async {
+    // لو الأمر صورته من الجهاز، نمسح الصورة كمان
+    final command = _commands.where((c) => c.id == id && c.isCustom).firstOrNull;
+    if (command != null) await CommandPhotoService.delete(command.iconKey);
+
     _commands.removeWhere((c) => c.id == id && c.isCustom);
     _usage.remove(id);
     await _saveCommands();

@@ -9,6 +9,7 @@ import 'package:mobile_app/data/device_session.dart';
 import 'package:mobile_app/models/user_role.dart';
 import 'package:mobile_app/utils/orientation_aware.dart';
 import 'package:mobile_app/data/commands_store.dart';
+import 'package:mobile_app/services/command_photo_service.dart';
 
 // Landscape بس لو الجهاز ده جهاز المريض. غير كده Portrait.
 Future<void> main() async {
@@ -19,6 +20,7 @@ Future<void> main() async {
   await AppSettings.load();
   CommandsStore.instance.loadSettingsFromAppSettings();
   await CommandsStore.instance.loadCommands();
+  await CommandPhotoService.init(); // فولدر صور الأوامر
   await setAppOrientation(
     DeviceSession.role == UserRole.patient
         ? ScreenOrientation.landscape

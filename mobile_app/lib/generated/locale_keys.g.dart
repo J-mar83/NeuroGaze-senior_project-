@@ -225,6 +225,7 @@ abstract class  LocaleKeys {
   static const manageCommands_apply = 'manageCommands.apply';
   static const manageCommands_applied = 'manageCommands.applied';
   static const manageCommands_resetUsage = 'manageCommands.resetUsage';
+  static const manageCommands_fromDevice = 'manageCommands.fromDevice';
   static const manageCommands_resetDone = 'manageCommands.resetDone';
   static const manageCommands = 'manageCommands';
   static const confirmCommand_question = 'confirmCommand.question';

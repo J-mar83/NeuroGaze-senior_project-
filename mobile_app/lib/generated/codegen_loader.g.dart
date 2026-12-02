@@ -69,7 +69,8 @@ class CodegenLoader extends AssetLoader{
     "emergencyCommand": "الطوارئ",
     "menu": "مينيو",
     "profile": "الملف الشخصي",
-    "setting": "الاعدادات"
+    "setting": "الاعدادات",
+    "manageCommands": "إدارة الأوامر"
   },
   "companion": {
     "navPatients": "المرضى",
@@ -180,7 +181,14 @@ class CodegenLoader extends AssetLoader{
     "dark": "الوضع الداكن",
     "language": "اللغة",
     "arabic": "عربي",
-    "english": "إنجليزي"
+    "english": "إنجليزي",
+    "save": "حفظ",
+    "saved": "تم حفظ الإعدادات",
+    "reset": "استرجاع الافتراضي",
+    "seconds": "ث",
+    "unsavedTitle": "تغييرات غير محفوظة",
+    "unsavedBody": "هل تريد الخروج بدون حفظ التغييرات؟",
+    "discard": "تجاهل"
   },
   "ProfilePatient": {
     "title": "الملف الشخصي للمريض",
@@ -188,7 +196,6 @@ class CodegenLoader extends AssetLoader{
     "fullName": "الاسم بالكامل",
     "validateName": "من فضلك أدخل اسم المريض",
     "age": "العمر",
-    "years": "سنة",
     "validateAge": "من فضلك أدخل عمرًا صحيحًا",
     "notes": "ملاحظات",
     "validatenotes": "لا توجد ملاحظات متاحة",
@@ -200,7 +207,61 @@ class CodegenLoader extends AssetLoader{
     "patient": "المريض",
     "linkCode": "رمز ربط مقدم الرعاية",
     "copyCode": "نسخ الرمز",
-    "copiedCode": "تم نسخ الرمز"
+    "copiedCode": "تم نسخ الرمز",
+    "qrTitle": "QR Code المريض",
+    "qrHint": "امسحه من تطبيق المرافق",
+    "close": "إغلاق"
+  },
+  "linkPatient": {
+    "title": "ربط مريض جديد",
+    "typeCode": "اكتب كود المريض",
+    "typeCodeSub": "موجود على جهاز المريض",
+    "scanQr": "امسح QR Code",
+    "scanQrSub": "باستخدام الكاميرا",
+    "comingSoon": "قريباً",
+    "dialogTitle": "أدخل كود المريض",
+    "link": "ربط",
+    "cancel": "إلغاء",
+    "linked": "تم ربط المريض بنجاح",
+    "notFound": "كود غير صحيح",
+    "alreadyLinked": "المريض مربوط بالفعل",
+    "torch": "الكشاف",
+    "scanHint": "وجّه الكاميرا على QR Code اللي على جهاز المريض"
+  },
+  "manageCommands": {
+    "title": "إدارة الأوامر",
+    "add": "إضافة",
+    "addTitle": "إضافة أمر جديد",
+    "category": "الفئة",
+    "titleAr": "الاسم (عربي)",
+    "titleEn": "الاسم (إنجليزي)",
+    "chooseIcon": "اختر أيقونة",
+    "iconRequired": "من فضلك اختر أيقونة",
+    "required": "مطلوب",
+    "cancel": "إلغاء",
+    "added": "تمت إضافة الأمر",
+    "delete": "حذف",
+    "deleteTitle": "حذف الأمر؟",
+    "deleteBody": "سيتم حذف \"{}\" نهائياً.",
+    "deleted": "تم حذف الأمر",
+    "usedTimes": "استُخدم {} مرة",
+    "custom": "مخصص",
+    "hidden": "مخفي",
+    "allHidden": "كل الأوامر هنا مخفية. المريض هيشوف صفحة فاضية.",
+    "suggestedTitle": "ترتيب مقترح حسب الاستخدام",
+    "suggestedBody": "الأوامر الأكثر استخداماً الأول، عشان المريض يوصلها أسرع.",
+    "apply": "تطبيق",
+    "applied": "تم تطبيق الترتيب الجديد",
+    "resetUsage": "تصفير الإحصائيات",
+    "fromDevice": "من الجهاز",
+    "resetDone": "تم تصفير الإحصائيات"
+  },
+  "confirmCommand": {
+    "question": "إرسال «{}» للمرافق؟",
+    "send": "إرسال",
+    "cancel": "إلغاء",
+    "lookFor": "انظر {} ثانية",
+    "nothingSent": "لن يُرسل شيء"
   }
 };
 static const Map<String,dynamic> _en = {
@@ -258,7 +319,8 @@ static const Map<String,dynamic> _en = {
     "emergencyCommand": "Emergency",
     "menu": "menu",
     "profile": "Profile",
-    "setting": "Settings"
+    "setting": "Settings",
+    "manageCommands": "Manage commands"
   },
   "companion": {
     "navPatients": "Patients",
@@ -369,7 +431,14 @@ static const Map<String,dynamic> _en = {
     "dark": "Dark Mode",
     "language": "Language",
     "arabic": "AR",
-    "english": "EN"
+    "english": "EN",
+    "save": "Save",
+    "saved": "Settings saved",
+    "reset": "Reset to defaults",
+    "seconds": "s",
+    "unsavedTitle": "Unsaved changes",
+    "unsavedBody": "Leave without saving your changes?",
+    "discard": "Discard"
   },
   "ProfilePatient": {
     "title": "Patient Profile",
@@ -377,7 +446,6 @@ static const Map<String,dynamic> _en = {
     "fullName": "Full Name",
     "validateName": "Please enter patient name",
     "age": "Age",
-    "years": "Years",
     "validateAge": "Please enter a valid age",
     "notes": "Notes",
     "validatenotes": "No notes available",
@@ -389,7 +457,61 @@ static const Map<String,dynamic> _en = {
     "patient": "Patient",
     "linkCode": "Caregiver Link Code",
     "copyCode": "Copy code",
-    "copiedCode": "Code copied"
+    "copiedCode": "Code copied",
+    "qrTitle": "Patient QR code",
+    "qrHint": "Scan this from the companion app",
+    "close": "Close"
+  },
+  "linkPatient": {
+    "title": "Link a new patient",
+    "typeCode": "Type patient code",
+    "typeCodeSub": "Shown on the patient device",
+    "scanQr": "Scan QR code",
+    "scanQrSub": "Use the camera",
+    "comingSoon": "Coming soon",
+    "dialogTitle": "Enter patient code",
+    "link": "Link",
+    "cancel": "Cancel",
+    "linked": "Patient linked successfully",
+    "notFound": "Invalid code",
+    "alreadyLinked": "This patient is already linked",
+    "torch": "Flashlight",
+    "scanHint": "Point the camera at the QR code on the patient device"
+  },
+  "manageCommands": {
+    "title": "Manage commands",
+    "add": "Add",
+    "addTitle": "Add a new command",
+    "category": "Category",
+    "titleAr": "Name (Arabic)",
+    "titleEn": "Name (English)",
+    "chooseIcon": "Choose an icon",
+    "iconRequired": "Please choose an icon",
+    "required": "Required",
+    "cancel": "Cancel",
+    "added": "Command added",
+    "delete": "Delete",
+    "deleteTitle": "Delete command?",
+    "deleteBody": "\"{}\" will be removed permanently.",
+    "deleted": "Command deleted",
+    "usedTimes": "Used {} times",
+    "custom": "Custom",
+    "hidden": "Hidden",
+    "allHidden": "All commands here are hidden. The patient will see an empty page.",
+    "suggestedTitle": "Suggested order by usage",
+    "suggestedBody": "Most used commands first, so the patient reaches them faster.",
+    "apply": "Apply",
+    "applied": "New order applied",
+    "resetUsage": "Reset statistics",
+    "fromDevice": "From device",
+    "resetDone": "Statistics reset"
+  },
+  "confirmCommand": {
+    "question": "Send \"{}\" to your companion?",
+    "send": "Send",
+    "cancel": "Cancel",
+    "lookFor": "Look for {} s",
+    "nothingSent": "Nothing is sent"
   }
 };
 static const Map<String, Map<String,dynamic>> mapLocales = {"ar": _ar, "en": _en};

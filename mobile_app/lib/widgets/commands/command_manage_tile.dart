@@ -36,11 +36,14 @@ class CommandManageTile extends StatelessWidget {
       child: Opacity(
         opacity: command.enabled ? 1 : 0.5, // المخفي باهت
         child: ListTile(
-          leading: Image.asset(
-            commandIcon(command.iconKey),
-            width: 40,
-            height: 40,
-            fit: BoxFit.contain,
+          leading: ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: Image(
+              image: commandImage(command.iconKey),
+              width: 40,
+              height: 40,
+              fit: BoxFit.cover,
+            ),
           ),
           title: Text(title, style: theme.textTheme.titleMedium),
           subtitle: Text(details, style: theme.textTheme.bodySmall),

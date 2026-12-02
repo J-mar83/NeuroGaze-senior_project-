@@ -259,6 +259,7 @@
     "apply": "Apply",
     "applied": "New order applied",
     "resetUsage": "Reset statistics",
+    "fromDevice": "From device",
     "resetDone": "Statistics reset"
   },
 

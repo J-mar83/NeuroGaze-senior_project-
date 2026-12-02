@@ -3,7 +3,7 @@ import 'package:mobile_app/widgets/gaze_button.dart';
 
 /// كارت كبير في شاشة المريض (فئة أو أمر): صورة + عنوان، بيتفعّل بالنظر.
 class CommandCard extends StatelessWidget {
-  final String image;
+  final ImageProvider image; // AssetImage أو FileImage
   final String title;
   final double iconSize;
   final Duration dwell;
@@ -27,8 +27,8 @@ class CommandCard extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Flexible(
-            child: Image.asset(
-              image,
+            child: Image(
+              image: image,
               height: iconSize,
               width: iconSize,
               fit: BoxFit.contain,

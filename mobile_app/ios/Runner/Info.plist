@@ -74,6 +74,9 @@
 
 	<key>NSCameraUsageDescription</key>
     <string>Scan the patient QR code to link the patient</string>
+
+	<key>NSPhotoLibraryUsageDescription</key>
+    <string>لاختيار صورة للأمر</string>
 	
 </dict>
 </plist>
