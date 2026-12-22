@@ -62,7 +62,10 @@ class _ProfilePatientState extends State<ProfilePatient>
 
   // ---------- أجزاء الشاشة ----------
 
-  Widget _buildHeader(ThemeData theme) {
+  /// أقل من العرض ده = موبايل بالطول (عمود واحد)
+  static const double _wideBreakpoint = 600;
+
+  Widget _buildHeader(ThemeData theme, {required bool isWide}) {
     return Row(
       children: [
         IconButton(
@@ -70,27 +73,41 @@ class _ProfilePatientState extends State<ProfilePatient>
           icon: const Icon(Icons.arrow_back_ios_new),
         ),
         const SizedBox(width: 12),
-        Text(
-          LocaleKeys.ProfilePatient_title.tr(),
-          style: theme.textTheme.headlineSmall,
+        // Expanded + ellipsis عشان العنوان الطويل ما يعملش overflow
+        Expanded(
+          child: Text(
+            LocaleKeys.ProfilePatient_title.tr(),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.titleLarge,
+          ),
         ),
-        const Spacer(),
-        ElevatedButton.icon(
-          onPressed: _editProfile,
-          icon: const Icon(Icons.edit_outlined),
-          label: Text(LocaleKeys.ProfilePatient_edit.tr()),
-        ),
+        const SizedBox(width: 8),
+        // على الموبايل: أيقونة بس، وعلى الشاشة العريضة: أيقونة + نص
+        if (isWide)
+          ElevatedButton.icon(
+            onPressed: _editProfile,
+            icon: const Icon(Icons.edit_outlined),
+            label: Text(LocaleKeys.ProfilePatient_labeledit.tr()),
+          )
+        else
+          IconButton(
+            tooltip: LocaleKeys.ProfilePatient_labeledit.tr(),
+            onPressed: _editProfile,
+            icon: const Icon(Icons.edit_outlined),
+          ),
       ],
     );
   }
 
-  /// العمود الشمال: الصورة + الاسم
+  /// الصورة + الاسم
   Widget _buildIdentity(ThemeData theme) {
     return Container(
+      width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: profileBoxDecoration(theme, radius: 24),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
         children: [
           PatientAvatar(
             imagePath: patient.imagePath,
@@ -98,7 +115,7 @@ class _ProfilePatientState extends State<ProfilePatient>
           ),
           const HeightSpacing(height: 14),
           Text(
-            patient.name,
+            patient.name.isEmpty ? '--' : patient.name,
             textAlign: TextAlign.center,
             style: theme.textTheme.titleLarge,
           ),
@@ -114,35 +131,47 @@ class _ProfilePatientState extends State<ProfilePatient>
     );
   }
 
-  /// العمود اليمين: الاسم والسن، الملاحظات، كود الربط
+  /// الاسم والسن، الملاحظات، كود الربط
+  /// كل كارت بياخد الارتفاع اللي محتاجه (من غير Expanded)
   Widget _buildDetails() {
+    final nameCard = InfoCard(
+      icon: Icons.person_outline,
+      title: LocaleKeys.ProfilePatient_fullName.tr(),
+      value: patient.name,
+    );
+    final ageCard = InfoCard(
+      icon: Icons.cake_outlined,
+      title: LocaleKeys.ProfilePatient_age.tr(),
+      value: patient.age.toString(),
+    );
+
     return Column(
       children: [
-        Expanded(
-          child: Row(
-            children: [
-              Expanded(
-                child: InfoCard(
-                  icon: Icons.person_outline,
-                  title: LocaleKeys.ProfilePatient_fullName.tr(),
-                  value: patient.name,
-                ),
-              ),
-              const WidthSpacing(width: 12),
-              Expanded(
-                child: InfoCard(
-                  icon: Icons.cake_outlined,
-                  title: LocaleKeys.ProfilePatient_age.tr(),
-                  value: patient.age.toString(),
-                ),
-              ),
-            ],
-          ),
+        // لو المساحة ضيقة الكارتين ينزلوا تحت بعض
+        LayoutBuilder(
+          builder: (context, constraints) {
+            if (constraints.maxWidth < 420) {
+              return Column(
+                children: [
+                  nameCard,
+                  const HeightSpacing(height: 12),
+                  ageCard,
+                ],
+              );
+            }
+            return Row(
+              children: [
+                Expanded(child: nameCard),
+                const WidthSpacing(width: 12),
+                Expanded(child: ageCard),
+              ],
+            );
+          },
         ),
         const HeightSpacing(height: 12),
-        Expanded(child: NotesCard(notes: patient.notes)),
+        NotesCard(notes: patient.notes),
         const HeightSpacing(height: 12),
-        Expanded(child: LinkCodeCard(code: patient.linkCode)),
+        LinkCodeCard(code: patient.linkCode),
       ],
     );
   }
@@ -155,21 +184,38 @@ class _ProfilePatientState extends State<ProfilePatient>
       body: SafeArea(
         child: Padding(
           padding: StyleApp.pagePadding,
-          child: Column(
-            children: [
-              _buildHeader(theme),
-              const HeightSpacing(height: 20),
-              Expanded(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Expanded(flex: 3, child: _buildIdentity(theme)),
-                    const WidthSpacing(width: 18),
-                    Expanded(flex: 5, child: _buildDetails()),
-                  ],
-                ),
-              ),
-            ],
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final isWide = constraints.maxWidth >= _wideBreakpoint;
+
+              return Column(
+                children: [
+                  _buildHeader(theme, isWide: isWide),
+                  const HeightSpacing(height: 16),
+                  // الهيدر ثابت والمحتوى بيعمل scroll
+                  Expanded(
+                    child: SingleChildScrollView(
+                      child: isWide
+                          ? Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(flex: 3, child: _buildIdentity(theme)),
+                                const WidthSpacing(width: 18),
+                                Expanded(flex: 5, child: _buildDetails()),
+                              ],
+                            )
+                          : Column(
+                              children: [
+                                _buildIdentity(theme),
+                                const HeightSpacing(height: 12),
+                                _buildDetails(),
+                              ],
+                            ),
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
         ),
       ),

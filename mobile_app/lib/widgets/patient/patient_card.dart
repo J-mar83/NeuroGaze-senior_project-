@@ -59,7 +59,7 @@ class InfoCard extends StatelessWidget {
   }
 }
 
-/// كارت الملاحظات (بيعمل scroll لو النص طويل)
+/// كارت الملاحظات (ارتفاعه على قد النص)
 class NotesCard extends StatelessWidget {
   final String notes;
 
@@ -87,15 +87,11 @@ class NotesCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 10),
-          Expanded(
-            child: SingleChildScrollView(
-              child: Text(
-                notes.isEmpty
-                    ? LocaleKeys.ProfilePatient_validatenotes.tr()
-                    : notes,
-                style: theme.textTheme.bodyMedium,
-              ),
-            ),
+          Text(
+            notes.isEmpty
+                ? LocaleKeys.ProfilePatient_validatenotes.tr()
+                : notes,
+            style: theme.textTheme.bodyMedium,
           ),
         ],
       ),
