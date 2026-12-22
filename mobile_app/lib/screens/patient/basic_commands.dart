@@ -5,13 +5,13 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:mobile_app/data/commands_store.dart';
 import 'package:mobile_app/data/device_session.dart';
+import 'package:mobile_app/data/fake_data.dart';
 import 'package:mobile_app/data/requests_store.dart';
 import 'package:mobile_app/generated/locale_keys.g.dart';
 import 'package:mobile_app/models/command.dart';
 import 'package:mobile_app/models/command_icons.dart';
 import 'package:mobile_app/models/command_request.dart';
 import 'package:mobile_app/models/command_type_ext.dart';
-import 'package:mobile_app/models/patient.dart';
 import 'package:mobile_app/routers/app_routes.dart';
 import 'package:mobile_app/themes/assets_app.dart';
 import 'package:mobile_app/themes/style_app.dart';
@@ -197,16 +197,13 @@ class _BasicCommandsState extends State<BasicCommands> with OrientationAware {
   }
 
   void _openProfile() {
-    context.pushNamed(
-      AppRoutes.profilePatient,
-      extra: Patient(
-        id: DeviceSession.patientId,
-        name: '',
-        age: 0,
-        notes: '',
-        linkCode: '',
-      ),
-    );
+    // مريض الجهاز ده (مؤقتاً من FakeData لحد الباك إند)
+    final patient = FakeData.patients
+        .where((p) => p.id == DeviceSession.patientId)
+        .firstOrNull;
+    if (patient == null) return;
+
+    context.pushNamed(AppRoutes.profilePatient, extra: patient);
   }
 
   void _openSettings() => context.pushNamed(AppRoutes.settingsPatient);

@@ -35,9 +35,10 @@ class PatientAvatar extends StatelessWidget {
                   color: theme.colorScheme.primary,
                 ),
         ),
-        Positioned(
+        // Directional عشان الزرار يتعكس صح في العربي (RTL)
+        PositionedDirectional(
           bottom: 0,
-          right: 0,
+          end: 0,
           child: Material(
             color: theme.colorScheme.primary,
             shape: const CircleBorder(),
